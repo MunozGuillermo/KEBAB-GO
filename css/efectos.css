@@ -1,0 +1,304 @@
+/* ==========================================================
+   KEBAB&GO · Efectos y transiciones
+   Un solo momento fuerte (la entrada de la portada) y movimiento
+   con sentido en los datos: las barras crecen y las cifras cuentan
+   cuando aparecen. Todo se desactiva con "reducir movimiento".
+   ========================================================== */
+
+/* El letrero "&GO" brilla como un neón */
+.hero h1 .h1-b {
+    text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25);
+}
+
+/* Parallax suave con el ratón (lo mueve js/efectos.js) */
+.hero-kebab {
+    translate: calc(var(--px, 0) * 28px) calc(var(--py, 0) * 20px);
+    transition: translate 0.4s ease-out;
+}
+
+.ticket {
+    translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px);
+    transition: translate 0.4s ease-out;
+}
+
+.btn:active,
+.btn-nav-pedido:active,
+.qty button:active {
+    transform: scale(0.97);
+}
+
+/* La barra superior no participa en el cambio de pantalla */
+.nav-global {
+    view-transition-name: barra-superior;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* ---------- Entrada de la portada ---------- */
+    .hero-fondo {
+        animation: fondo-acerca 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    }
+
+    .hero h1 .h1-a,
+    .hero h1 .h1-b {
+        display: inline-block;
+        animation: palabra-sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .hero h1 .h1-b {
+        animation:
+            palabra-sube 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            neon-parpadea 1.4s 0.7s steps(1, end) both;
+    }
+
+    .hero .lema {
+        animation: aparece-sube 0.7s 0.35s ease-out both;
+    }
+
+    .hero .desc {
+        animation: aparece-sube 0.7s 0.5s ease-out both;
+    }
+
+    .hero-acciones {
+        animation: aparece-sube 0.7s 0.65s ease-out both;
+    }
+
+    .hero-kebab {
+        animation: kebab-entra 1s 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+    }
+
+    /* El ticket sale de arriba abajo, como de una impresora */
+    .ticket {
+        animation: ticket-imprime 0.9s 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+    }
+
+    .ticket li i {
+        transform-origin: left center;
+        animation: barra-crece 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(1.5s + var(--i, 0) * 0.12s);
+    }
+
+    .ticket figcaption {
+        animation: aparece-sube 0.5s 2.2s ease-out both;
+    }
+
+    /* ---------- Datos que aparecen al bajar ---------- */
+    .js-efectos .g-barra i,
+    .js-efectos .e-barra::before {
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .js-efectos .visible .g-barra i,
+    .js-efectos .visible .e-barra::before {
+        transform: scaleX(1);
+    }
+
+    .js-efectos .grafico-tiempo li:nth-child(2) .g-barra i,
+    .js-efectos .embudo-fila:nth-child(2) .e-barra::before {
+        transition-delay: 0.15s;
+    }
+
+    .js-efectos .grafico-tiempo li:nth-child(3) .g-barra i,
+    .js-efectos .embudo-fila:nth-child(3) .e-barra::before {
+        transition-delay: 0.3s;
+    }
+
+    /* La barra del objetivo de 5 minutos llega la última y con brillo */
+    .js-efectos .visible .g-objetivo .g-barra i {
+        transition-delay: 0.6s;
+        box-shadow: 0 0 16px rgba(255, 106, 10, 0.55);
+    }
+
+    /* Bloques que entran al hacer scroll: solo títulos de sección */
+    .js-efectos .revelar {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .js-efectos .revelar.visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* ---------- Comparador ---------- */
+    .medidor i {
+        transform-origin: left center;
+        animation: barra-crece 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .opciones .opt {
+        animation: aparece-sube 0.5s ease-out both;
+    }
+
+    .opciones .opt:nth-child(2) { animation-delay: 0.08s; }
+    .opciones .opt:nth-child(3) { animation-delay: 0.16s; }
+    .opciones .opt:nth-child(4) { animation-delay: 0.24s; }
+
+    .opt.best .tag {
+        animation: sello 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+
+    .qty b {
+        animation: numero-salta 0.25s ease-out;
+    }
+
+    /* ---------- Menú lateral ---------- */
+    .menu-lista a {
+        animation: aparece-derecha 0.35s ease-out both;
+    }
+
+    .menu-lista a:nth-child(2) { animation-delay: 0.05s; }
+    .menu-lista a:nth-child(3) { animation-delay: 0.1s; }
+    .menu-lista a:nth-child(4) { animation-delay: 0.15s; }
+
+    /* ---------- Preguntas: la respuesta se despliega ---------- */
+    .faq-lista details[open] p {
+        animation: aparece-sube 0.3s ease-out both;
+    }
+
+    .faq-lista summary::after {
+        transition: transform 0.25s ease-out, background-color 0.2s;
+    }
+
+    .faq-lista details[open] summary::after {
+        transform: rotate(180deg);
+        background: var(--ac);
+        color: var(--acx);
+        border-color: var(--ac);
+    }
+
+    /* ---------- Cambio de pantalla (View Transitions) ---------- */
+    ::view-transition-old(root) {
+        animation: pantalla-sale 0.28s ease-in both;
+    }
+
+    ::view-transition-new(root) {
+        animation: pantalla-entra 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes fondo-acerca {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+@keyframes palabra-sube {
+    from { opacity: 0; transform: translateY(60%) skewY(4deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes neon-parpadea {
+    0% { text-shadow: none; opacity: 0.55; }
+    10% { text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25); opacity: 1; }
+    16% { text-shadow: none; opacity: 0.6; }
+    24% { text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25); opacity: 1; }
+    30% { text-shadow: none; opacity: 0.7; }
+    36%, 100% { text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25); opacity: 1; }
+}
+
+@keyframes aparece-sube {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes aparece-derecha {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes kebab-entra {
+    from { opacity: 0; transform: translate(120px, -80px) rotate(30deg) scale(0.8); }
+    to { opacity: 1; transform: rotate(-8deg); }
+}
+
+@keyframes ticket-imprime {
+    from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+    to { clip-path: inset(-40px -40px -40px -40px); opacity: 1; }
+}
+
+@keyframes barra-crece {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes sello {
+    from { opacity: 0; transform: scale(1.8) rotate(-8deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes numero-salta {
+    from { transform: scale(1.4); color: var(--ac-texto); }
+    to { transform: none; }
+}
+
+@keyframes pantalla-sale {
+    to { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes pantalla-entra {
+    from { opacity: 0; transform: translateY(24px); }
+}
+
+/* Con "reducir movimiento" no hay parallax */
+@media (prefers-reduced-motion: reduce) {
+    .hero-kebab,
+    .ticket {
+        translate: none;
+    }
+}
+
+/* ---------- Fotos que entran girando al aparecer ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .js-efectos .foto-pegada,
+    .js-efectos .perfil-foto {
+        opacity: 0;
+        transform: translateY(60px) rotate(calc(var(--giro, 3deg) * -4)) scale(0.85);
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+    }
+
+    .js-efectos .foto-pegada.visible,
+    .js-efectos .perfil-foto.visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .foto-pegada:hover {
+        rotate: 0deg;
+        scale: 1.03;
+        transition: rotate 0.3s ease-out, scale 0.3s ease-out;
+    }
+
+    .js-efectos .doner-flotante {
+        opacity: 0;
+        transform: translateX(120px) rotate(25deg);
+        transition: opacity 1s ease-out, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .js-efectos .doner-flotante.visible {
+        opacity: 0.9;
+        transform: none;
+    }
+
+    @media (max-width: 960px) {
+        .js-efectos .doner-flotante.visible {
+            opacity: 0.35;
+        }
+    }
+
+    .js-efectos .cta-kebab {
+        opacity: 0;
+        transform: translate(-120px, 80px) rotate(-40deg);
+        transition: opacity 0.8s ease-out, transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+
+    .js-efectos .cta-kebab.visible {
+        opacity: 1;
+        transform: none;
+    }
+}

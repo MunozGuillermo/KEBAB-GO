@@ -1,120 +1,373 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>KEBAB&amp;GO</title>
+    <meta name="description" content="Encuentra el kebab más cercano y compara cuánto cuesta recogerlo en el local o pedirlo por Glovo, Uber Eats y Just Eat.">
     <link rel="icon" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/efectos.css">
+    <!-- EXPERIMENTO de letras y fondos: para quitarlo, borra esta línea y los bloques marcados EXPERIMENTO -->
+    <link rel="stylesheet" href="css/experimento.css">
 </head>
 
 <body>
 
-    <!-- Navegación fija, visible al desplazar la página -->
+    <!-- Navegación fija -->
     <nav class="nav-global" aria-label="Navegación principal">
+        <button type="button" class="btn-menu" onclick="abrirMenu()" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu-lateral">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
         <a class="nav-marca" href="#inicio" onclick="ir('inicio'); return false;">
-            <img src="assets/logo.png" alt="" width="40" height="40">
+            <img src="assets/logo.png" alt="" width="36" height="36">
             <span>KEBAB <strong>&amp;GO</strong></span>
         </a>
+        <ul class="nav-enlaces">
+            <li><a href="#problema" onclick="irSeccion('problema'); return false;">El problema</a></li>
+            <li><a href="#como-funciona" onclick="irSeccion('como-funciona'); return false;">Cómo funciona</a></li>
+            <li><a href="#mercado" onclick="irSeccion('mercado'); return false;">Mercado</a></li>
+        </ul>
         <div class="nav-acciones">
-            <button class="btn-nav-pedido" id="btn-nav-pedido" type="button">Hacer pedido →</button>
             <button class="btn-tema" type="button" aria-label="Cambiar modo de color">Modo claro</button>
+            <button class="btn-nav-pedido" id="btn-nav-pedido" type="button">Hacer pedido</button>
         </div>
     </nav>
 
     <!-- ==================== PANTALLA 1: INICIO ==================== -->
     <div id="inicio">
 
+        <!-- Portada -->
         <section class="hero">
+            <div class="hero-fondo" aria-hidden="true"></div>
+            <div class="hero-interior">
+                <div class="hero-contenido">
+                    <h1><span class="h1-a">KEBAB</span> <span class="h1-b">&amp;GO</span></h1>
+                    <p class="lema">Menos vueltas, más kebab</p>
+                    <p class="desc">
+                        Encuentra el kebab más cercano y compara cuánto te cuesta recogerlo en el local
+                        o pedirlo por Glovo, Uber Eats y Just Eat.
+                    </p>
+                    <div class="hero-acciones">
+                        <button class="btn btn-grande" type="button" onclick="ir('menu')">Empezar a comparar</button>
+                        <a class="btn-texto" href="#como-funciona" onclick="irSeccion('como-funciona'); return false;">Ver cómo funciona</a>
+                    </div>
+                </div>
 
-            <!-- Fondo de portada: no requiere vídeo ni imagen externa -->
-            <div class="hero-decoracion" aria-hidden="true">🌯</div>
-            <div class="hero-capa"></div>
+                <div class="hero-visual">
+                    <img class="hero-kebab" src="assets/kebab.webp" alt="" width="519" height="569">
+                    <!-- Ejemplo calculado con los datos de js/data.js -->
+                    <figure class="ticket" id="ticket-muestra" aria-label="Ejemplo de comparación de precios"></figure>
+                </div>
+            </div>
+        </section>
 
-            <div class="hero-contenido">
-                <img class="logo" src="assets/logo.png" alt="Logo de KEBAB&GO">
-                <h1>KEBAB <span>&amp;GO</span></h1>
-                <p class="lema">Menos vueltas, <span>más kebab</span></p>
-                <p class="desc">
-                    Elige tu pedido en uno de los kebabs de tu zona y compara cuánto te cuesta
-                    recogerlo en el local o pedirlo por Glovo, Uber Eats y Just Eat.
+        <!-- EXPERIMENTO: cinta de texto en movimiento -->
+        <div class="cinta" aria-hidden="true">
+            <div class="cinta-pista"><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>Compara antes de pedir</span><i>✦</i><span>Local vs. domicilio</span><i>✦</i><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>Compara antes de pedir</span><i>✦</i><span>Local vs. domicilio</span><i>✦</i><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>Compara antes de pedir</span><i>✦</i><span>Local vs. domicilio</span><i>✦</i></div>
+        </div>
+
+        <!-- Problema -->
+        <section class="banda-naranja" id="problema" aria-labelledby="titulo-antojo">
+            <div class="contenedor">
+                <div class="antojo">
+                    <h2 id="titulo-antojo">Un antojo.<br><span class="hueco">Demasiadas apps.</span></h2>
+                    <p>
+                        Buscar, abrir, cambiar, comparar… y volver a empezar. El precio real queda
+                        escondido entre envío, comisiones y distancia.
+                    </p>
+                </div>
+                <figure class="foto-pegada foto-antojo">
+                    <img src="assets/demasiadas-apps.webp" alt="Un móvil rodeado de cajas de comida, flechas y etiquetas de precio" width="682" height="720" loading="lazy">
+                </figure>
+                <dl class="situacion">
+                    <div>
+                        <dt>Situación actual</dt>
+                        <dd>Información y precios dispersos</dd>
+                    </div>
+                    <div>
+                        <dt>Situación ideal</dt>
+                        <dd>Comparar todo desde una sola web</dd>
+                    </div>
+                    <div>
+                        <dt>El problema</dt>
+                        <dd>No conocer fácilmente el coste final</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Tiempo perdido -->
+        <section class="seccion" aria-labelledby="titulo-tiempo" data-fondo="17 min">
+            <div class="contenedor tiempo">
+                <div class="tiempo-texto">
+                    <h2 id="titulo-tiempo">El tiempo que se pierde</h2>
+                    <p>
+                        Duración media de una sesión en apps de comida a domicilio. Nuestro objetivo
+                        es que elegir kebab lleve menos de un tercio de ese tiempo.
+                    </p>
+                    <ul class="lista-problema">
+                        <li>
+                            <h3>Tiempo de búsqueda</h3>
+                            <p>Se tarda mucho en buscar kebabs que sean buenos y a un precio justo.</p>
+                        </li>
+                        <li>
+                            <h3>Locales poco fiables</h3>
+                            <p>No es fácil saber qué locales son confiables y rápidos.</p>
+                        </li>
+                        <li>
+                            <h3>Kebabs que decepcionan</h3>
+                            <p>Se termina pagando más y recibiendo menos de lo esperado.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <figure class="grafico-tiempo">
+                    <figcaption>Minutos por sesión</figcaption>
+                    <ul>
+                        <li>
+                            <span class="g-etq">2019 (aprox.)</span>
+                            <span class="g-barra"><i style="width: 82%"></i></span>
+                            <b>≈14 min</b>
+                        </li>
+                        <li>
+                            <span class="g-etq">2021</span>
+                            <span class="g-barra"><i style="width: 100%"></i></span>
+                            <b>17 min</b>
+                        </li>
+                        <li class="g-objetivo">
+                            <span class="g-etq">Objetivo KEBAB&amp;GO</span>
+                            <span class="g-barra"><i style="width: 29%"></i></span>
+                            <b>5 min</b>
+                        </li>
+                    </ul>
+                    <small>Fuente: Statista, datos de Norteamérica 2019–2021.</small>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Cliente -->
+        <section class="seccion seccion-alterna" aria-labelledby="titulo-cliente" data-fondo="Hambre">
+            <div class="contenedor cliente">
+                <div class="cliente-ficha">
+                    <h2 id="titulo-cliente">¿Para quién lo resolvemos?</h2>
+                    <ul class="lista-clientes">
+                        <li>Estudiantes y jóvenes</li>
+                        <li>Consumidores habituales de comida rápida</li>
+                        <li>Usuarios de delivery</li>
+                        <li>Personas en zonas que no conocen</li>
+                    </ul>
+                    <div class="perfil">
+                        <img class="perfil-foto" src="assets/david.webp" alt="" width="240" height="240" loading="lazy">
+                        <p class="perfil-nombre">David <span>Estudiante, 20 años</span></p>
+                        <p>Quiere kebabs buenos y baratos. Busca calidad sin gastar de más.</p>
+                    </div>
+                </div>
+
+                <div class="momentos">
+                    <h3>Tres momentos de frustración</h3>
+                    <blockquote>«Tengo hambre y no quiero gastar.»</blockquote>
+                    <blockquote>«Desconozco la zona y quiero fiabilidad.»</blockquote>
+                    <blockquote>«Encima que gasto demasiado, quedo insatisfecho.»</blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cómo funciona -->
+        <section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
+            <div class="contenedor">
+                <div class="como-cabecera">
+                    <div class="cabecera-seccion">
+                        <h2 id="titulo-como">Abrir, comparar, elegir</h2>
+                        <p>
+                            Usamos tu ubicación para ordenar por cercanía y mostrar, lado a lado,
+                            el coste de ir al local o pedir a domicilio.
+                        </p>
+                    </div>
+                    <figure class="foto-pegada foto-mapa">
+                        <img src="assets/mapa-app.webp" alt="Un móvil con un mapa de kebabs cercanos y sus precios" width="705" height="720" loading="lazy">
+                    </figure>
+                </div>
+
+                <ol class="pasos-flujo">
+                    <li>
+                        <span class="paso-num" aria-hidden="true">1</span>
+                        <h3>Abre la web</h3>
+                        <p>Ves los kebabs de tu zona con su carta y sus precios, sin saltar de una app a otra.</p>
+                    </li>
+                    <li>
+                        <span class="paso-num" aria-hidden="true">2</span>
+                        <h3>Compara precios</h3>
+                        <p>El mismo pedido, con lo que cuesta en el local y en cada app con envío y comisiones.</p>
+                    </li>
+                    <li>
+                        <span class="paso-num" aria-hidden="true">3</span>
+                        <h3>Elige y disfruta</h3>
+                        <p>Te quedas con la opción más barata o la que mejor te encaja, y a por el kebab.</p>
+                    </li>
+                </ol>
+
+                <ul class="beneficios">
+                    <li>
+                        <h3>Datos unificados</h3>
+                        <p>Concentramos datos de locales, precios y calidad en una sola app.</p>
+                    </li>
+                    <li>
+                        <h3>Elección fácil</h3>
+                        <p>Facilitamos la elección rápida y segura para el usuario.</p>
+                    </li>
+                    <li>
+                        <h3>Ahorro</h3>
+                        <p>Ahorra tiempo y dinero eligiendo solo las mejores opciones.</p>
+                    </li>
+                </ul>
+
+                <div class="demo-cta">
+                    <p>La demo ya funciona con tres kebabs de ejemplo y datos inventados.</p>
+                    <button class="btn" type="button" onclick="ir('menu')">Probar la demo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mercado -->
+        <section class="seccion seccion-oscura" id="mercado" aria-labelledby="titulo-mercado" data-fondo="Madrid">
+            <img class="doner-flotante" src="assets/doner-noche.webp" alt="" width="419" height="393" loading="lazy">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <h2 id="titulo-mercado">De Madrid al primer barrio</h2>
+                    <p>Estimación inicial para priorizar aprendizaje, no volumen.</p>
+                </div>
+
+                <div class="cifras">
+                    <div class="cifra">
+                        <b>6.100 M€</b>
+                        <p>facturó la comida rápida en España, un 4,3 % más.</p>
+                        <small>Observatorio Sectorial DBK</small>
+                    </div>
+                    <div class="cifra">
+                        <b>2.821 M€</b>
+                        <p>ingresó el reparto a domicilio en 12 meses: un 90 % más que antes de la pandemia.</p>
+                        <small>Circana</small>
+                    </div>
+                    <div class="cifra">
+                        <b>1,15 M</b>
+                        <p>de madrileños tienen entre 13 y 40 años, nuestro público, sobre 3.497.277 habitantes.</p>
+                        <small>Padrón Municipal de Madrid</small>
+                    </div>
+                </div>
+
+                <div class="embudo" role="list" aria-label="Tamaño de mercado en Madrid">
+                    <div class="embudo-fila" role="listitem">
+                        <span class="e-sigla">TAM</span>
+                        <span class="e-barra" style="--w: 100%"></span>
+                        <span class="e-dato"><b>≈430 M€</b> comida rápida en Madrid</span>
+                    </div>
+                    <div class="embudo-fila" role="listitem">
+                        <span class="e-sigla">SAM</span>
+                        <span class="e-barra" style="--w: 30%"></span>
+                        <span class="e-dato"><b>≈35 M€</b> al año en kebab, de 13 a 40 años</span>
+                    </div>
+                    <div class="embudo-fila" role="listitem">
+                        <span class="e-sigla">SOM</span>
+                        <span class="e-barra" style="--w: 6%"></span>
+                        <span class="e-dato"><b>≈350.000 €</b> el primer año, con el 1 %</span>
+                    </div>
+                </div>
+                <p class="aviso">
+                    Cálculos propios aproximados: no hay datos oficiales exactos del consumo de kebab.
+                    Suponemos una vez al mes y un gasto medio de 8 €. Las barras no están a escala.
                 </p>
             </div>
-
         </section>
 
-        <section class="como">
-            <h2>El problema</h2>
+        <!-- Competencia -->
+        <section class="seccion" aria-labelledby="titulo-competencia" data-fondo="Claridad">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <h2 id="titulo-competencia">No competimos por comida. <span class="subrayado">Competimos por claridad.</span></h2>
+                </div>
 
-            <div class="pasos">
-                <div class="paso">
-                    <span>1</span>
-                    <h3>Tiempo de búsqueda</h3>
-                    <p>Se tarda mucho en buscar kebabs que sean buenos y a un precio justo.</p>
-                </div>
-                <div class="paso">
-                    <span>2</span>
-                    <h3>Locales poco fiables</h3>
-                    <p>No es fácil saber qué locales son confiables y rápìdos.</p>
-                </div>
-                <div class="paso">
-                    <span>3</span>
-                    <h3>Kebabs que decepcionan</h3>
-                    <p>Se termina pagando más y recibiendo menos de lo esperado.</p>
-                </div>
-            </div>
-            <h2>¿Cómo se soluciona?</h2>
-
-            <div class="pasos">
-                <div class="paso">
-                    <span>1</span>
-                    <h3>Datos unificados</h3>
-                    <p>Concentramos datos de locales, precios y calidad en una sola app.</p>
-                </div>
-                <div class="paso">
-                    <span>2</span>
-                    <h3>Elección fácil</h3>
-                    <p>Facilitamos la elección rápida y segura para el usuario.</p>
-                </div>
-                <div class="paso">
-                    <span>3</span>
-                    <h3>Ahorro</h3>
-                    <p>Ahorra tiempo y dinero eligiendo solo las mejores opciones.</p>
+                <div class="competencia">
+                    <div class="comp">
+                        <h3>Buscadores y mapas</h3>
+                        <p>Encuentran locales y reseñas.</p>
+                        <p class="comp-falta">No comparan el precio final del mismo pedido.</p>
+                    </div>
+                    <div class="comp">
+                        <h3>Apps de delivery</h3>
+                        <p>Glovo, Uber Eats y Just Eat facilitan pedidos.</p>
+                        <p class="comp-falta">Sus costes se consultan por separado.</p>
+                    </div>
+                    <div class="comp comp-nuestra">
+                        <h3>KEBAB&amp;GO</h3>
+                        <p>Localiza y compara en un vistazo.</p>
+                        <p class="comp-tiene">Coste presencial frente a domicilio.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Vídeo conceptual del proyecto -->
-        <section class="video-conceptual" id="video-conceptual" aria-labelledby="titulo-video">
-            <div class="video-intro">
-                <p class="eyebrow">CONOCE EL PROYECTO</p>
-                <h2 id="titulo-video">Un kebab. Muchas opciones. Una decisión.</h2>
-                <p>En un minuto descubrirás cómo Kebab &amp; Go ayuda a comparar sin saltar de una aplicación a otra.</p>
+        <!-- Criterios de éxito -->
+        <section class="seccion seccion-alterna" aria-labelledby="titulo-exito" data-fondo="&lt;3 s">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <h2 id="titulo-exito">¿Cómo sabremos que funciona?</h2>
+                    <p>
+                        Probaremos el comparador con 8–10 jóvenes en una salida real. Si al menos el 70 %
+                        tarda menos en elegir, construimos la versión real; si no, cambiamos la hipótesis
+                        antes de programar.
+                    </p>
+                </div>
+
+                <div class="metricas">
+                    <div class="metrica"><b>&lt;3 s</b><p>en mostrar resultados</p></div>
+                    <div class="metrica"><b>≥80 %</b><p>de usuarios completan una búsqueda sin ayuda</p></div>
+                    <div class="metrica"><b>≥10</b><p>restaurantes con información</p></div>
+                    <div class="metrica"><b>90 %</b><p>de pruebas de geolocalización superadas</p></div>
+                </div>
             </div>
-            <div class="video-embed">
-                <video controls preload="metadata" poster="assets/poster.jpg">
-                    <source src="assets/video-conceptual.mp4" type="video/mp4">
-                    Tu navegador no soporta la reproducción de vídeo.
-                </video>
-            </div>
-        </section>
-        
-        <!-- Foto del equipo -->
-        <section class="equipo" aria-labelledby="titulo-equipo">
-            <h2 id="titulo-equipo">Nuestro equipo</h2>
-            <img src="assets/equipo.jpeg" alt="El equipo de KEBAB&amp;GO con el uniforme del local">
         </section>
 
+        <!-- Vídeo conceptual pendiente de entrega por el equipo -->
+        <section class="seccion" id="video-conceptual" aria-labelledby="titulo-video">
+            <div class="contenedor video-conceptual">
+                <div class="video-intro">
+                    <h2 id="titulo-video">Un kebab. Muchas opciones. Una decisión.</h2>
+                    <p>En un minuto descubrirás cómo Kebab &amp; Go ayuda a comparar sin saltar de una aplicación a otra.</p>
+                </div>
+                <div class="video-pendiente">
+                    <span aria-hidden="true">▶</span>
+                    <p>Próximamente: vídeo conceptual del equipo</p>
+                    <small>Cuando esté listo, sustituiremos este bloque por el vídeo definitivo.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Llamada final -->
         <section class="cta-final">
-            <h2>¿Ya sabes qué kebab te apetece?</h2>
-            <p>Prueba nuestra demo y descubre cuánto cambia el precio según cómo lo pidas.</p>
-            <button class="btn-grande" type="button" onclick="ir('menu')">Empezar a comparar →</button>
+            <div class="hero-fondo" aria-hidden="true"></div>
+            <img class="cta-kebab" src="assets/kebab.webp" alt="" width="519" height="569" loading="lazy">
+            <div class="cta-interior">
+                <h2>¿Ya sabes qué kebab te apetece?</h2>
+                <p>Prueba nuestra demo y descubre cuánto cambia el precio según cómo lo pidas.</p>
+                <button class="btn btn-grande" type="button" onclick="ir('menu')">Empezar a comparar</button>
+            </div>
         </section>
+
+        <footer class="pie">
+            <div class="contenedor pie-interior">
+                <p><strong>KEBAB&amp;GO</strong> · Proyecto académico, Proyectos III. <a href="#sobre-nosotros" onclick="ir('sobre'); return false;">Sobre nosotros</a> · <a href="#preguntas" onclick="ir('preguntas'); return false;">Preguntas frecuentes</a></p>
+                <p class="fuentes">
+                    Fuentes: Padrón Municipal 2026 y Madrid Economía 2025 (Ayuntamiento de Madrid);
+                    datos DBK publicados por Directo al Paladar; datos Circana publicados por Alimarket; Statista.
+                </p>
+            </div>
+        </footer>
 
     </div>
 
@@ -123,14 +376,15 @@
 
         <div class="wrap">
 
-            <header>
-                <p>Compara tu pedido: recoger en local vs. apps de reparto</p>
+            <header class="cabecera-comparador">
+                <h1>Compara tu pedido</h1>
+                <p>Recoger en local vs. apps de reparto</p>
             </header>
 
-            <div class="steps">
-                <span id="s1" class="on">1. Elige tu pedido</span>
-                <span id="s2">2. Compara precios</span>
-            </div>
+            <ol class="steps">
+                <li id="s1" class="on">1. Elige tu pedido</li>
+                <li id="s2">2. Compara precios</li>
+            </ol>
 
             <main id="app"></main>
 
@@ -142,9 +396,111 @@
 
     </div>
 
+
+    <!-- ==================== PÁGINA: SOBRE NOSOTROS ==================== -->
+    <div id="pagina-sobre" class="pagina" hidden>
+        <div class="contenedor equipo">
+                <div>
+                    <h1 id="titulo-equipo">Seis personas. Un solo destino.</h1>
+                    <p class="equipo-sub">Proyectos III · trabajamos con Scrum en tres sprints.</p>
+                    <ul class="miembros">
+                        <li><b>Pilar Escolar Suárez</b><span>Product Owner · Pruebas</span></li>
+                        <li><b>David de la Mano Gil</b><span>Scrum Master · Front-end</span></li>
+                        <li><b>Carlos Grandal Ordoñez</b><span>Full-stack</span></li>
+                        <li><b>Juan Gómez Colina</b><span>Pruebas</span></li>
+                        <li><b>Guillermo Muñoz Carmona</b><span>Diseño</span></li>
+                        <li><b>JunJie Lin</b><span>Front-end</span></li>
+                    </ul>
+                </div>
+
+                <div class="calendario">
+                    <h3>Tres sprints. Un producto que aprende.</h3>
+                    <ol>
+                        <li>
+                            <time>20 oct</time>
+                            <div><b>Descubrir</b><p>Problema, usuario y alcance.</p></div>
+                        </li>
+                        <li>
+                            <time>10 nov</time>
+                            <div><b>Construir</b><p>Mapa, interfaz, prototipo y restaurantes.</p></div>
+                        </li>
+                        <li>
+                            <time>1 dic</time>
+                            <div><b>Validar</b><p>Comparación de precios, pruebas, ajustes y entrega.</p></div>
+                        </li>
+                    </ol>
+                </div>
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA: PREGUNTAS FRECUENTES ==================== -->
+    <div id="pagina-preguntas" class="pagina" hidden>
+        <div class="contenedor faq">
+            <div class="cabecera-seccion">
+                <h1 id="titulo-preguntas">Preguntas frecuentes</h1>
+                <p>Lo que más nos preguntan sobre KEBAB&amp;GO y la demo.</p>
+                <button class="btn" type="button" onclick="ir('menu')">Probar la demo</button>
+                <figure class="foto-pegada foto-menu">
+                    <img src="assets/menu-kebab.webp" alt="Kebab en pan de pita con patatas, ensalada y salsas" width="613" height="720" loading="lazy">
+                </figure>
+            </div>
+
+                <div class="faq-lista">
+                    <details>
+                        <summary>¿Qué es KEBAB&amp;GO?</summary>
+                        <p>Una web para encontrar kebabs cerca de ti y ver, en un solo sitio, cuánto cuesta el mismo pedido si lo recoges en el local o si lo pides por Glovo, Uber Eats o Just Eat.</p>
+                    </details>
+                    <details>
+                        <summary>¿Los precios de la demo son reales?</summary>
+                        <p>No. La demo usa tres kebabs de ejemplo con datos inventados para enseñar cómo funciona. En la versión real, los precios vendrían de cada restaurante y de cada app.</p>
+                    </details>
+                    <details>
+                        <summary>¿Por qué sale más caro pedir por una app?</summary>
+                        <p>Las apps suelen subir el precio de carta y además suman gastos de envío y una tarifa de servicio. En el comparador ves ese desglose para cada opción.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué apps de reparto comparáis?</summary>
+                        <p>Glovo, Uber Eats y Just Eat, siempre frente al precio de recoger el pedido en el local.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo hacer el pedido desde la web?</summary>
+                        <p>La demo no hace pedidos reales. La idea es que compares y luego pidas en el local o en la app que te salga mejor.</p>
+                    </details>
+                    <details>
+                        <summary>¿Para qué necesitáis mi ubicación?</summary>
+                        <p>En la versión final la usaremos para ordenar los kebabs por cercanía. La demo actual no te la pide.</p>
+                    </details>
+                    <details>
+                        <summary>¿En qué zonas funciona?</summary>
+                        <p>Empezamos por una zona piloto de Madrid para comprobar que la web es útil, y después ampliaremos la cobertura poco a poco.</p>
+                    </details>
+                    <details>
+                        <summary>¿Quién está detrás del proyecto?</summary>
+                        <p>Un equipo de seis estudiantes de la asignatura Proyectos III. Puedes conocerlos en <a href="#sobre-nosotros" onclick="ir('sobre'); return false;">Sobre nosotros</a>.</p>
+                    </details>
+                </div>
+        </div>
+    </div>
+
+    <!-- ==================== MENÚ LATERAL ==================== -->
+    <dialog class="panel-lateral" id="menu-lateral" aria-label="Menú">
+        <div class="panel-cabecera">
+            <p class="panel-marca">Menú</p>
+            <button type="button" class="panel-cerrar" onclick="cerrarMenu()" aria-label="Cerrar menú">✕</button>
+        </div>
+        <nav class="menu-lista" aria-label="Páginas">
+            <a href="#" data-vista="inicio" onclick="ir('inicio'); return false;">Inicio</a>
+            <a href="#" data-vista="menu" onclick="ir('menu'); return false;">Comparar precios</a>
+            <a href="#sobre-nosotros" data-vista="sobre" onclick="ir('sobre'); return false;">Sobre nosotros</a>
+            <a href="#preguntas" data-vista="preguntas" onclick="ir('preguntas'); return false;">Preguntas frecuentes</a>
+        </nav>
+        <p class="menu-pie">KEBAB&amp;GO · Menos vueltas, más kebab</p>
+    </dialog>
+
     <script src="js/tema.js"></script>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/efectos.js"></script>
 
 </body>
 

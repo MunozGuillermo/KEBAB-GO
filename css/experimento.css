@@ -1,0 +1,191 @@
+/* ==========================================================
+   KEBAB&GO · EXPERIMENTO de letras y fondos
+   Para volver a la versión anterior basta con quitar el enlace
+   a este archivo en index.html (y la cinta, que va marcada).
+   ========================================================== */
+
+/* ---------- Grano de papel/foto sobre toda la página ---------- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] body::after {
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+}
+
+/* ---------- Cinta de texto entre la portada y el problema ---------- */
+.cinta {
+    position: relative;
+    z-index: 5;
+    margin: -28px -24px -28px;
+    padding: 16px 0;
+    overflow: hidden;
+    background: #0d0a09;
+    border-top: 3px solid var(--ac);
+    border-bottom: 3px solid var(--ac);
+    rotate: -2deg;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.cinta-pista {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: max-content;
+    white-space: nowrap;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.cinta-pista span {
+    color: #f6f1ec;
+}
+
+/* Una frase rellena, la siguiente solo con contorno */
+.cinta-pista span:nth-of-type(even) {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ff6a0a;
+}
+
+.cinta-pista i {
+    color: #fdb913;
+    font-style: normal;
+    font-size: 0.6em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cinta-pista {
+        animation: cinta-corre 40s linear infinite;
+    }
+}
+
+@keyframes cinta-corre {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.333%); }
+}
+
+/* ---------- Banda naranja con trama de puntos ---------- */
+.banda-naranja {
+    padding-top: 112px;
+    background:
+        radial-gradient(rgba(26, 11, 0, 0.16) 1.4px, transparent 1.6px) 0 0 / 14px 14px,
+        var(--ac);
+}
+
+/* "Demasiadas apps." solo con contorno */
+.hueco {
+    color: transparent;
+    -webkit-text-stroke: 2px #1a0b00;
+}
+
+/* ---------- Palabras gigantes de fondo en cada sección ---------- */
+[data-fondo] {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-fondo]::before {
+    content: attr(data-fondo);
+    position: absolute;
+    top: 24px;
+    right: -1vw;
+    z-index: 0;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(7rem, 22vw, 20rem);
+    font-weight: 600;
+    line-height: 0.8;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--bd-fuerte);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+[data-fondo] > .contenedor {
+    position: relative;
+    z-index: 1;
+}
+
+/* En el mercado la palabra va en naranja tenue, como un neón apagado */
+.seccion-oscura[data-fondo]::before {
+    -webkit-text-stroke-color: rgba(255, 106, 10, 0.35);
+    top: auto;
+    bottom: -24px;
+    right: auto;
+    left: -1vw;
+}
+
+/* ---------- Fondos de sección ---------- */
+/* Secciones alternas: cuadrícula de libreta que se difumina */
+.seccion-alterna {
+    background-image:
+        linear-gradient(var(--bd) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bd) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+}
+
+/* Mercado: resplandor de neón desde abajo */
+.seccion-oscura {
+    background:
+        radial-gradient(ellipse 60% 50% at 15% 110%, rgba(255, 106, 10, 0.28), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 95% 0%, rgba(253, 185, 19, 0.12), transparent 70%),
+        #0d0a09;
+}
+
+/* ---------- Juegos de letras ---------- */
+/* Subrayado tipo rotulador naranja */
+.subrayado {
+    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ac) 55%, transparent) 58%, color-mix(in srgb, var(--ac) 55%, transparent) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 4px;
+}
+
+/* Llamada final: letras con sombra desplazada, como un cartel */
+.cta-final h2 {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    text-shadow: 4px 4px 0 var(--ac), 8px 8px 0 rgba(253, 185, 19, 0.5);
+}
+
+/* Cifras del mercado: la unidad más pequeña que el número */
+.cifra b {
+    letter-spacing: -0.01em;
+}
+
+/* Títulos de sección más apretados */
+.seccion h2 {
+    letter-spacing: -0.005em;
+}
+
+@media (max-width: 680px) {
+    .cinta {
+        margin: -20px -16px;
+        padding: 12px 0;
+    }
+
+    .banda-naranja {
+        padding-top: 88px;
+    }
+
+    [data-fondo]::before {
+        top: 8px;
+        opacity: 0.45;
+    }
+
+    .hueco {
+        -webkit-text-stroke-width: 1.5px;
+    }
+}
