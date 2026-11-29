@@ -135,6 +135,10 @@ button {
     transition: background-color 0.15s;
 }
 
+a.btn {
+    text-decoration: none;
+}
+
 .btn:hover {
     background: #ff7f2a;
 }
