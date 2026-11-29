@@ -767,28 +767,113 @@
 
 .miembros {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 32px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.miembros li {
+/* Tarjeta de cada persona: al pasar el ratón (o al tocarla en el móvil)
+   la foto se tapa con su rol y sus siglas de personalidad */
+.miembro {
     display: flex;
     flex-direction: column;
-    padding: 16px 0;
-    border-top: 1px solid var(--bd);
+    gap: 10px;
+    position: relative;
+    outline: none;
+    cursor: default;
 }
 
-.miembros b {
-    font-size: 1.125rem;
+.miembro-foto {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--bd);
+    border-radius: var(--r-md);
+    background: var(--card-2);
+}
+
+/* Mientras no hay foto se ven las iniciales */
+.miembro-foto::before {
+    content: attr(data-iniciales);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--mut);
+    font-family: var(--fuente-titulos);
+    font-size: 2.5rem;
     font-weight: 600;
 }
 
-.miembros span {
-    color: var(--mut);
+.miembro-foto img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease-out, filter 0.4s ease-out;
+}
+
+.miembro-info {
+    position: absolute;
+    inset: 0 0 auto 0;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--r-md);
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.55) 55%, rgba(10, 10, 10, 0) 100%);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    pointer-events: none;
+}
+
+.miembro-rol {
     font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.miembro-mbti {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ac);
+    color: #111;
+    font-family: var(--fuente-titulos);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.miembro:hover .miembro-info,
+.miembro:focus-visible .miembro-info,
+.miembro:focus .miembro-info {
+    opacity: 1;
+    transform: none;
+}
+
+.miembro:hover .miembro-foto img,
+.miembro:focus .miembro-foto img {
+    transform: scale(1.05);
+    filter: saturate(0.6);
+}
+
+.miembro:focus-visible .miembro-foto {
+    outline: 2px solid var(--ac);
+    outline-offset: 3px;
+}
+
+.miembro b {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
 }
 
 .calendario {
@@ -1167,7 +1252,8 @@
     }
 
     .miembros {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
     }
 
     .grafico-tiempo,
@@ -1349,4 +1435,18 @@
     .foto-menu {
         max-width: 240px;
     }
+}
+
+/* ---------- Foto del equipo (Sobre nosotros) ---------- */
+.foto-equipo {
+    margin: 0 0 32px;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    border-bottom: 4px solid var(--ac);
+}
+
+.foto-equipo img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
