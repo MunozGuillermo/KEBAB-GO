@@ -816,6 +816,23 @@
     transition: transform 0.4s ease-out, filter 0.4s ease-out;
 }
 
+/* Las fotos no se recortan: solo se encuadran con CSS */
+.miembro-foto img[src$="guillermo.png"] {
+    object-position: 60% 45%;
+}
+
+/* En la foto de David la cara está abajo a la izquierda:
+   se amplía la imagen y se mueve para dejar la cara en el centro */
+.miembro-foto .foto-david {
+    position: absolute;
+    top: -119%;
+    left: -9%;
+    width: 180%;
+    max-width: none;
+    height: auto;
+    object-fit: initial;
+}
+
 .miembro-info {
     position: absolute;
     inset: 0 0 auto 0;
