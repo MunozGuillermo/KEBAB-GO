@@ -389,15 +389,6 @@ function render() {
         }
     });
 
-    // Botón de la barra superior: "Volver al inicio" en el comparador, "Hacer pedido" en el resto
-    const botonNav = document.getElementById('btn-nav-pedido');
-
-    botonNav.textContent = enComparador ? '← Volver al inicio' : 'Hacer pedido';
-    botonNav.classList.toggle('secundario', enComparador);
-    botonNav.onclick = function () {
-        ir(enComparador ? 'inicio' : 'menu');
-    };
-
     if (!enComparador) {
         return;
     }
