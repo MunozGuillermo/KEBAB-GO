@@ -825,9 +825,9 @@
    se amplía la imagen y se mueve para dejar la cara en el centro */
 .miembro-foto .foto-david {
     position: absolute;
-    top: -119%;
-    left: -9%;
-    width: 180%;
+    top: -161%;
+    left: -3%;
+    width: 240%;
     max-width: none;
     height: auto;
     object-fit: initial;
