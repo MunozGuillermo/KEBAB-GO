@@ -91,3 +91,6 @@ body.dark .leaflet-popup-content-wrapper,body.dark .leaflet-popup-tip{background
 .addFood{border:1px solid var(--orange);background:transparent;color:var(--fg);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:900}
 .addFood:hover{background:var(--orange);color:#231309}
 @media (max-width:650px){.plateWrap{grid-template-columns:1fr}.plateSpot{width:28px;height:28px;font-size:12px}.foodPhotos{padding:18px 12px 8px}}
+
+.utadPin{display:inline-block;white-space:nowrap;background:var(--dark);color:#fff;border:2px solid var(--gold);border-radius:20px;padding:4px 9px;font-size:12px;font-weight:900;box-shadow:0 4px 10px #0005}
+.restText .utadNear{color:var(--green);font-weight:800}

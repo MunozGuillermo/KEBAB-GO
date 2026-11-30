@@ -23,7 +23,19 @@ const restaurants=[
  {id:'hortaleza',lat:40.4206741,lng:-3.7007376,name:'Bósforos Turkish Hortaleza',address:'Calle de Hortaleza, 6, 28004 Madrid, España',area:'centro',photo:'assets/local-anatolia.jpg',emoji:'🥙',base:6.60},
  {id:'random',lat:40.4161706,lng:-3.7087016,name:'Random Kebab - Comandante Morenas',address:'Calle del Comandante de las Morenas, 3, 28013 Madrid, España',area:'centro',photo:'assets/local-kapadokya.jpg',emoji:'🌯',base:7.00,uber:'https://www.ubereats.com/es/store/random-kebab-comandante-morenas/ybDChyGFXW6uAuT96K5jRQ'},
  {id:'embajador',lat:40.3989813,lng:-3.6983593,name:'Kebab Embajador',address:'Calle de Embajadores, 130, 28045 Madrid, España',area:'delicias',photo:'assets/local-mezze.jpg',emoji:'🥙',base:6.40,uber:'https://www.ubereats.com/es/store/kebab-embajador-madrid/Dh8ClE0SVmm1BY1LjP8iDw'},
- {id:'nemrut',lat:40.4178118,lng:-3.7101474,name:'Restaurante Nemrut Kebap',address:'Calle de Vergara, 1, 28013 Madrid, España',area:'centro',photo:'assets/local-pitanova.jpg',emoji:'🌯',base:7.10,uber:'https://www.ubereats.com/es/store/restaurante-nemrut-kebap/XKK3nTVYQJ621BIxv_0QAA'}
+ {id:'nemrut',lat:40.4178118,lng:-3.7101474,name:'Restaurante Nemrut Kebap',address:'Calle de Vergara, 1, 28013 Madrid, España',area:'centro',photo:'assets/local-pitanova.jpg',emoji:'🌯',base:7.10,uber:'https://www.ubereats.com/es/store/restaurante-nemrut-kebap/XKK3nTVYQJ621BIxv_0QAA'},
+ // Añadidos el 30/11/2026: nombre, dirección y coordenadas tomados de su ficha de Google Maps.
+ {id:'dale',lat:40.5356309,lng:-3.898371,name:'Dale Dürüm',address:'CC La Tortuga, Av. de Atenas, 1, 28290 Las Rozas de Madrid, España',area:'utad',photo:'assets/local-kapadokya.jpg',emoji:'🌯',base:7.20},
+ {id:'barbacoa',lat:40.5153291,lng:-3.8973174,name:'Kebab Barbacoa',address:'Calle Camilo José Cela, 2, local 3B, 28232 Las Rozas de Madrid, España',area:'utad',photo:'assets/local-sultan.jpg',emoji:'🥙',base:6.30},
+ {id:'habibi',lat:40.4914613,lng:-3.8742921,name:'Habibi Döner Kebab',address:'Calle Virgen del Retamar, 1, 28231 Las Rozas de Madrid, España',area:'utad',photo:'assets/local-mezze.jpg',emoji:'🥙',base:6.50},
+ {id:'dubai',lat:40.4935053,lng:-3.8756401,name:'Dubai Kebab',address:'Plaza de España, 2, 28231 Las Rozas de Madrid, España',area:'utad',photo:'assets/local-anatolia.jpg',emoji:'🌯',base:6.20},
+ {id:'kebabish',lat:40.4718601,lng:-3.8678655,name:'Kebabish',address:'Avenida de España, 31, 28220 Majadahonda, España',area:'majadahonda',photo:'assets/local-bosforo.jpg',emoji:'🥙',base:6.60},
+ {id:'park',lat:40.4549502,lng:-3.8750755,name:'Kebab Park',address:'Calle Fresa, 2, 28222 Majadahonda, España',area:'majadahonda',photo:'assets/local-pitanova.jpg',emoji:'🌯',base:6.40},
+ {id:'alnabil',lat:40.4227813,lng:-3.7034405,name:'Shawarma Alnabil',address:'Corredera Baja de San Pablo, 33, 28004 Madrid, España',area:'malasana',photo:'assets/local-kapadokya.jpg',emoji:'🌯',base:7.40},
+ {id:'saj',lat:40.4238909,lng:-3.7054718,name:'Shawarma Saj',address:'Calle del Pez, 20, 28004 Madrid, España',area:'malasana',photo:'assets/local-sultan.jpg',emoji:'🌯',base:7.30},
+ {id:'halal',lat:40.4230721,lng:-3.7091492,name:'Halal Food Döner Kebab',address:'Calle de Ricardo León, 2, 28015 Madrid, España',area:'malasana',photo:'assets/local-mezze.jpg',emoji:'🥙',base:6.20},
+ {id:'durummania',lat:40.4218829,lng:-3.6975885,name:'Durummania',address:'Calle de Augusto Figueroa, 24, 28004 Madrid, España',area:'malasana',photo:'assets/local-anatolia.jpg',emoji:'🌯',base:6.70},
+ {id:'ankara',lat:40.4267717,lng:-3.6988569,name:'Ankara Döner Kebab',address:'Mercado de Barceló, Calle de Barceló, 6 (planta 2, local 327), 28004 Madrid, España',area:'malasana',photo:'assets/local-bosforo.jpg',emoji:'🥙',base:6.40}
 ].map(r=>({...r,menu:exampleMenu.map((p,i)=>({...p,price:Math.round((p.price+r.base-6.50)*100)/100}))}));
 // Si conocemos la ubicación del usuario, el enlace abre la ruta desde su posición hasta el restaurante.
 const mapUrl = r=>state.user?'https://www.google.com/maps/dir/?api=1&origin='+state.user.lat+','+state.user.lng+'&destination='+encodeURIComponent(r.name+', '+r.address):'https://www.google.com/maps?q='+encodeURIComponent(r.name+', '+r.address);
@@ -39,7 +51,7 @@ const subtotal=()=>selected().menu.reduce((sum,p,i)=>sum+p.price*(basket()[i]||0
 function renderExplore(){
  const visible=filtered();
  $('resultCount').textContent=`${visible.length} establecimiento${visible.length===1?'':'s'} real${visible.length===1?'':'es'} encontrado${visible.length===1?'':'s'}`;
- $('restaurantList').innerHTML=visible.length ? visible.map(r=>`<button class="restCard ${r.id===state.selected?'selected':''}" data-select="${r.id}" aria-pressed="${r.id===state.selected}"><span class="photoWrap"><img class="restPhoto" src="${r.photo}" alt="Fotografía decorativa, no es el local real" loading="lazy"></span><span class="restText"><strong>${r.name}</strong><small>📍 ${r.address}</small><small>Menú de prueba desde ${money(r.base)}${state.user?` · <b class="distance">a ${formatKm(distanceKm(r))}</b>`:''}</small></span><span class="restArrow">${state.selected===r.id?'✓':'→'}</span></button>`).join(''):'<div class="emptyState">No encontramos restaurantes en esta búsqueda. Prueba otra zona o nombre.</div>';
+ $('restaurantList').innerHTML=visible.length ? visible.map(r=>`<button class="restCard ${r.id===state.selected?'selected':''}" data-select="${r.id}" aria-pressed="${r.id===state.selected}"><span class="photoWrap"><img class="restPhoto" src="${r.photo}" alt="Fotografía decorativa, no es el local real" loading="lazy"></span><span class="restText"><strong>${r.name}</strong><small>📍 ${r.address}</small>${r.area==='utad'?`<small class="utadNear">🎓 a ${formatKm(kmFrom(UTAD,r))} de la U-tad</small>`:''}<small>Menú de prueba desde ${money(r.base)}${state.user?` · <b class="distance">a ${formatKm(distanceKm(r))}</b>`:''}</small></span><span class="restArrow">${state.selected===r.id?'✓':'→'}</span></button>`).join(''):'<div class="emptyState">No encontramos restaurantes en esta búsqueda. Prueba otra zona o nombre.</div>';
  document.querySelectorAll('[data-select]').forEach(el=>el.addEventListener('click',()=>selectRestaurant(el.dataset.select)));
  const r=selected();
  updateMap();
@@ -87,7 +99,7 @@ function renderDecision(){
 }
 function resetOrder(){state.carts[state.selected]={};state.decision=null;state.compare=false;renderAll();$('explorar').scrollIntoView({behavior:'smooth',block:'start'});}
 function renderAll(){renderExplore();renderMenu();renderCart();renderCompare();renderDecision();}
-$('zone').addEventListener('change',e=>{state.zone=e.target.value;state.compare=false;state.decision=null;const visible=filtered();if(visible.length&&!visible.some(r=>r.id===state.selected))state.selected=visible[0].id;renderAll()});
+$('zone').addEventListener('change',e=>{state.zone=e.target.value;setTimeout(fitVisible,0);state.compare=false;state.decision=null;const visible=filtered();if(visible.length&&!visible.some(r=>r.id===state.selected))state.selected=visible[0].id;renderAll()});
 $('sort').addEventListener('change',e=>{state.sort=e.target.value;renderExplore()});
 $('searchRestaurant').addEventListener('input',e=>{state.search=e.target.value.trim();renderExplore()});
 $('backCompare').addEventListener('click',()=>$('comparar').scrollIntoView({behavior:'smooth',block:'start'}));
@@ -99,14 +111,18 @@ $('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark
 /* ---------- Mapa en vivo y ubicación real del usuario ---------- */
 function distanceKm(r){if(!state.user)return 0;const R=6371,toRad=x=>x*Math.PI/180,dLat=toRad(r.lat-state.user.lat),dLng=toRad(r.lng-state.user.lng);const a=Math.sin(dLat/2)**2+Math.cos(toRad(state.user.lat))*Math.cos(toRad(r.lat))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
 function formatKm(km){return km<1?`${Math.round(km*1000)} m`:`${km.toLocaleString('es-ES',{maximumFractionDigits:1})} km`;}
+const UTAD={lat:40.5383884,lng:-3.8933658,name:'U-tad',address:'Calle Rozabella, 10, 28290 Las Rozas de Madrid'};
+const kmFrom=(p,r)=>{const R=6371,toRad=x=>x*Math.PI/180,dLat=toRad(r.lat-p.lat),dLng=toRad(r.lng-p.lng);const a=Math.sin(dLat/2)**2+Math.cos(toRad(p.lat))*Math.cos(toRad(r.lat))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(a));};
 const geo={map:null,markers:{},userMarker:null,userCircle:null};
+function fitVisible(){if(!geo.map)return;const pts=filtered().map(r=>[r.lat,r.lng]);if(state.zone==='utad')pts.push([UTAD.lat,UTAD.lng]);if(pts.length)geo.map.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:16});}
 function pinIcon(r,active){return L.divIcon({className:'',html:`<span class="mapPin ${active?'active':''}"><i>${r.emoji}</i></span>`,iconSize:[38,38],iconAnchor:[19,36],popupAnchor:[0,-32]});}
 function initMap(){
  if(typeof L==='undefined'){$('liveMap').innerHTML='<div class="mapFallback">No se ha podido cargar el mapa. Revisa tu conexión a internet.</div>';return;}
  geo.map=L.map('liveMap',{scrollWheelZoom:false}).setView([40.4168,-3.7038],13);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(geo.map);
  restaurants.forEach(r=>{geo.markers[r.id]=L.marker([r.lat,r.lng],{icon:pinIcon(r,false),title:r.name}).addTo(geo.map).on('click',()=>{state.selected=r.id;state.compare=false;state.decision=null;renderAll();});});
- geo.map.fitBounds(L.latLngBounds(restaurants.map(r=>[r.lat,r.lng])),{padding:[30,30]});
+ L.marker([UTAD.lat,UTAD.lng],{icon:L.divIcon({className:'',html:'<span class="utadPin">🎓 U-tad</span>',iconSize:[74,30],iconAnchor:[37,15]}),title:'U-tad',zIndexOffset:1500}).addTo(geo.map).bindPopup('<strong>U-tad</strong><br>'+UTAD.address+'<br>Lugar de la presentación');
+ fitVisible();
 }
 function updateMap(){
  if(!geo.map)return;const visible=filtered().map(r=>r.id);
