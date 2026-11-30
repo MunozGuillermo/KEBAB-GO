@@ -315,3 +315,9 @@
 [data-theme="light"] .flota-doner {
     display: none;
 }
+
+/* La foto vertical no debe empujar la cinta fuera de la pantalla del proyector */
+.pagina-preguntas .foto-menu {
+    max-width: min(260px, 26vh);
+    margin-top: 32px;
+}
