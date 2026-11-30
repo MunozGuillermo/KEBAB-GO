@@ -1,22 +1,7 @@
 /* KEBAB & GO · MVP Sprint 3. Aplicación independiente; menús y precios simulados. Mapa: Leaflet + OpenStreetMap con la ubicación real del usuario. */
 'use strict';
 // Establecimientos y direcciones comprobables; cartas y tarifas SOLO DE DEMOSTRACIÓN.
-const exampleMenu = [
- {name:'Döner clásico',price:6.50,emoji:'🥙',photo:'assets/fotos/doner-clasico.webp',parts:['Pan de pita','Carne de döner','Lombarda','Tomate','Salsa de yogur']},
- {name:'Dürüm de pollo',price:7.25,emoji:'🌯'},
- {name:'Menú con patatas y bebida',price:9.90,emoji:'🍟'},
- {name:'Falafel',price:6.10,emoji:'🧆'},
- {name:'Patatas',price:2.90,emoji:'🍟',photo:'assets/fotos/patatas.webp',parts:['Patatas fritas','Sal','Cucurucho de papel']},
- {name:'Refresco',price:1.85,emoji:'🥤'},
- // Platos nuevos: salen en las fotos de la comida y no estaban en la carta.
- {name:'Dürüm de ternera',price:7.25,emoji:'🌯',photo:'assets/fotos/durum-ternera.webp',parts:['Tortilla de trigo','Ternera a la plancha','Lechuga','Lombarda','Tomate','Salsa blanca'],isNew:true},
- {name:'Ensalada mixta',price:3.90,emoji:'🥗',photo:'assets/fotos/ensalada.webp',parts:['Lechuga','Tomate','Pepino','Cebolla morada','Lombarda'],isNew:true},
- {name:'Salsa de yogur',price:0.90,emoji:'🥣',photo:'assets/fotos/salsa-yogur.webp',parts:['Yogur','Ajo','Hierbas','Pimentón'],isNew:true},
- {name:'Salsa picante',price:0.90,emoji:'🌶️',photo:'assets/fotos/salsa-picante.webp',parts:['Tomate','Guindilla','Especias'],isNew:true},
- {name:'Guindillas encurtidas',price:1.50,emoji:'🫑',photo:'assets/fotos/guindillas.webp',parts:['Guindillas en vinagre','Pimiento rojo'],isNew:true}
-];
-// Foto del plato completo: cada número señala una parte y la enlaza con su plato de la carta (índice en exampleMenu).
-const plateSpots=[{item:6,x:38,y:58},{item:4,x:74,y:45},{item:7,x:22,y:19},{item:8,x:63,y:18},{item:9,x:18,y:69},{item:10,x:91,y:64}];
+// Cada restaurante tiene su propia carta y su galería de fotos (menus.js). Precios de ejemplo.
 const restaurants=[
  {id:'house',lat:40.4329916,lng:-3.7172231,name:'Kebab House desde 1978',address:'Calle de Meléndez Valdés, 67, 28015 Madrid, España',area:'chamberi',photo:'assets/local-sultan.jpg',emoji:'🥙',base:6.50,uber:'https://www.ubereats.com/es/store/kebab-house/QrvhzP_rWSClOdfTGhhFvg'},
  {id:'arenal',lat:40.4174987,lng:-3.7067877,name:'Bósforos Turkish Arenal',address:'Calle del Arenal, 18, 28013 Madrid, España',area:'centro',photo:'assets/local-bosforo.jpg',emoji:'🌯',base:6.80},
@@ -36,7 +21,7 @@ const restaurants=[
  {id:'halal',lat:40.4230721,lng:-3.7091492,name:'Halal Food Döner Kebab',address:'Calle de Ricardo León, 2, 28015 Madrid, España',area:'malasana',photo:'assets/local-mezze.jpg',emoji:'🥙',base:6.20},
  {id:'durummania',lat:40.4218829,lng:-3.6975885,name:'Durummania',address:'Calle de Augusto Figueroa, 24, 28004 Madrid, España',area:'malasana',photo:'assets/local-anatolia.jpg',emoji:'🌯',base:6.70},
  {id:'ankara',lat:40.4267717,lng:-3.6988569,name:'Ankara Döner Kebab',address:'Mercado de Barceló, Calle de Barceló, 6 (planta 2, local 327), 28004 Madrid, España',area:'malasana',photo:'assets/local-bosforo.jpg',emoji:'🥙',base:6.40}
-].map(r=>({...r,menu:exampleMenu.map((p,i)=>({...p,price:Math.round((p.price+r.base-6.50)*100)/100}))}));
+].map(r=>{const d=(window.KG_MENUS||{})[r.id]||{menu:[],gallery:[]};const food=d.menu.filter(p=>p.photo);return {...r,menu:d.menu,gallery:d.gallery,photo:d.gallery[0]?d.gallery[0].th:r.photo,base:food.length?Math.min(...food.map(p=>p.price)):r.base};});
 // Si conocemos la ubicación del usuario, el enlace abre la ruta desde su posición hasta el restaurante.
 const mapUrl = r=>state.user?'https://www.google.com/maps/dir/?api=1&origin='+state.user.lat+','+state.user.lng+'&destination='+encodeURIComponent(r.name+', '+r.address):'https://www.google.com/maps?q='+encodeURIComponent(r.name+', '+r.address);
 const providerFees=[{name:'En el local',description:'Recogida presencial',markup:0,delivery:0,service:0,icon:'🏪'},{name:'Glovo',description:'Tarifas simuladas',markup:.12,delivery:2.5,service:1.2,icon:'🛵'},{name:'Uber Eats',description:'Tarifas simuladas',markup:.09,delivery:2.95,service:.95,icon:'🚴'},{name:'Just Eat',description:'Tarifas simuladas',markup:.06,delivery:1.99,service:1.0,icon:'📦'}];
@@ -59,18 +44,17 @@ function renderExplore(){
 }
 function selectRestaurant(id){state.selected=id;state.compare=false;state.decision=null;renderAll();$('pedido').scrollIntoView({behavior:'smooth',block:'start'});}
 function renderMenu(){const r=selected();$('menuHeader').innerHTML=`<span class="kicker">RESTAURANTE REAL · CARTA ILUSTRATIVA</span><h3>${r.emoji} ${r.name}</h3><p>📍 ${r.address}</p><a class="miniMapLink" href="${mapUrl(r)}" target="_blank" rel="noopener noreferrer">Ver cómo llegar ↗</a>`;
- $(`menuItems`).innerHTML=r.menu.map((p,i)=>`<article class="menuItem"><span class="itemArt">${p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:p.emoji}</span><div class="itemInfo"><h4>${p.name}${p.isNew?' <span class="newTag">NUEVO</span>':''}</h4><strong>${money(p.price)}</strong></div><div class="qty"><button data-qty="-1" data-index="${i}" aria-label="Quitar ${p.name}" ${!(basket()[i]||0)?'disabled':''}>−</button><b>${basket()[i]||0}</b><button data-qty="1" data-index="${i}" aria-label="Añadir ${p.name}">+</button></div></article>`).join('');
+ $(`menuItems`).innerHTML=r.menu.map((p,i)=>`<article class="menuItem"><span class="itemArt">${p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:p.emoji}</span><div class="itemInfo"><h4>${p.name}</h4><small>${p.parts.join(' · ')}</small><strong>${money(p.price)}</strong></div><div class="qty"><button data-qty="-1" data-index="${i}" aria-label="Quitar ${p.name}" ${!(basket()[i]||0)?'disabled':''}>−</button><b>${basket()[i]||0}</b><button data-qty="1" data-index="${i}" aria-label="Añadir ${p.name}">+</button></div></article>`).join('');
  renderPhotos();
  document.querySelectorAll('[data-qty]').forEach(btn=>btn.addEventListener('click',()=>changeQty(+btn.dataset.index,+btn.dataset.qty)));
 }
 function renderPhotos(){const r=selected();
- const spots=plateSpots.map((s,n)=>`<button type="button" class="plateSpot" style="left:${s.x}%;top:${s.y}%" data-spot="${n}" aria-label="${n+1}: ${r.menu[s.item].name}">${n+1}</button>`).join('');
- const legend=plateSpots.map((s,n)=>`<li data-spot="${n}"><b>${n+1}</b> ${r.menu[s.item].name} <span>${money(r.menu[s.item].price)}</span></li>`).join('');
- const cards=r.menu.map((p,i)=>p.photo?`<figure class="foodCard"><img src="${p.photo}" alt="${p.name}" loading="lazy"><figcaption><h4>${p.name}${p.isNew?' <span class="newTag">NUEVO</span>':''}</h4><p class="partsTitle">Qué lleva</p><ul class="parts">${p.parts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="foodFoot"><strong>${money(p.price)}</strong><button type="button" class="addFood" data-qty="1" data-index="${i}">+ Añadir${basket()[i]?` (${basket()[i]})`:''}</button></div></figcaption></figure>`:'').join('');
- $('foodPhotos').innerHTML=`<div class="photosHead"><span class="kicker">FOTOS DE LA COMIDA</span><h3>Así es cada plato</h3><p>Pulsa un número para ver qué parte del plato es.</p></div><div class="plateWrap"><div class="plateImg"><img src="assets/fotos/menu-completo.webp" alt="Menú completo con dürüm, patatas, ensalada y salsas">${spots}</div><ol class="plateLegend">${legend}</ol></div><div class="foodGrid">${cards}</div><p class="tiny">Fotos ilustrativas. Ingredientes y precios de ejemplo.</p>`;
- const highlight=n=>document.querySelectorAll('[data-spot]').forEach(el=>el.classList.toggle('on',el.dataset.spot===String(n)));
- document.querySelectorAll('.plateSpot,.plateLegend li').forEach(el=>{el.addEventListener('click',()=>highlight(el.dataset.spot));el.addEventListener('mouseenter',()=>highlight(el.dataset.spot));});
+ const cards=r.gallery.map((g,i)=>{const idx=r.menu.findIndex(p=>p.name===g.c);return `<figure class="galItem"><button type="button" class="galOpen" data-gal="${i}" aria-label="Ampliar foto: ${g.c}"><img src="${g.th}" alt="${g.c}" loading="lazy"></button><figcaption><strong>${g.c}</strong>${idx>=0?`<span class="galPrice">${money(r.menu[idx].price)}</span><button type="button" class="addFood" data-qty="1" data-index="${idx}">+ Añadir${basket()[idx]?` (${basket()[idx]})`:''}</button>`:''}<a class="credit" href="${g.pg}" target="_blank" rel="noopener noreferrer">Foto: ${g.art} · ${g.lic}</a></figcaption></figure>`}).join('');
+ $('foodPhotos').innerHTML=`<div class="photosHead"><span class="kicker">FOTOS DE LA COMIDA · ${r.gallery.length} FOTOS</span><h3>Así se ve la carta de ${r.name}</h3><p>Cada foto lleva el nombre del plato. Todos los platos de las fotos están en la carta.</p></div><div class="galGrid">${cards}</div><p class="tiny">Fotos ilustrativas de Wikimedia Commons con licencia libre; no son fotos del propio local. Pulsa el crédito para ver la foto original y su licencia.</p>`;
+ document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>openPhoto(r.gallery[+b.dataset.gal])));
 }
+function openPhoto(g){let box=$('photoBox');if(!box){box=document.createElement('div');box.id='photoBox';box.className='photoBox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.photoClose'))box.hidden=true;});document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true;});document.body.appendChild(box);}
+ box.innerHTML=`<figure><button type="button" class="photoClose" aria-label="Cerrar">✕</button><img src="${g.full}" alt="${g.c}"><figcaption><strong>${g.c}</strong> <a href="${g.pg}" target="_blank" rel="noopener noreferrer">Foto: ${g.art} · ${g.lic}</a></figcaption></figure>`;box.hidden=false;}
 function changeQty(index,delta){basket()[index]=Math.max(0,(basket()[index]||0)+delta);state.compare=false;state.decision=null;renderAll();}
 function renderCart(){const r=selected();let lines=[];r.menu.forEach((p,i)=>{const n=basket()[i]||0;if(n)lines.push(`<div class="cartLine"><span>${n} × ${p.name}</span><span>${money(n*p.price)}</span></div>`)});
  $('topCount').textContent=quantity();$('cartContents').innerHTML=lines.length?`${lines.join('')}<div class="cartTotal"><span>Subtotal</span><span>${money(subtotal())}</span></div>`:'<div class="cartEmpty">Todavía no has añadido productos. ¡Elige tu kebab favorito!</div>';

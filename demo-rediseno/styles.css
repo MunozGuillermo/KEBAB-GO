@@ -94,3 +94,22 @@ body.dark .leaflet-popup-content-wrapper,body.dark .leaflet-popup-tip{background
 
 .utadPin{display:inline-block;white-space:nowrap;background:var(--dark);color:#fff;border:2px solid var(--gold);border-radius:20px;padding:4px 9px;font-size:12px;font-weight:900;box-shadow:0 4px 10px #0005}
 .restText .utadNear{color:var(--green);font-weight:800}
+
+/* Galería de fotos por restaurante */
+.itemInfo small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.galGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.galItem{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.galOpen{display:block;border:0;padding:0;background:var(--soft);cursor:zoom-in}
+.galOpen img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.galItem figcaption{padding:10px 11px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1}
+.galItem strong{flex:1 0 100%;font:800 18px/1.15 'Barlow Condensed',Impact,sans-serif}
+.galPrice{color:var(--orange);font-weight:900;font-size:13px}
+.galItem .addFood{margin-left:auto;padding:5px 9px;font-size:11px}
+.credit{flex:1 0 100%;font-size:10px;color:var(--muted);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.photoBox{position:fixed;inset:0;z-index:200;background:#000d;display:grid;place-items:center;padding:16px}
+.photoBox figure{margin:0;position:relative;max-width:min(960px,100%)}
+.photoBox img{display:block;max-width:100%;max-height:78vh;border-radius:12px;margin:auto}
+.photoBox figcaption{color:#fff;padding:10px 4px;font-size:13px}
+.photoBox figcaption a{color:#ffcc4b;margin-left:8px;font-size:11px}
+.photoClose{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px;font-weight:900}
+@media (max-width:650px){.galGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.galItem strong{font-size:16px}}
