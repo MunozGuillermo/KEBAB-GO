@@ -1,0 +1,12 @@
+KEBAB & GO — Demo con establecimientos reales de Madrid
+
+Abre index.html en un navegador o sube index.html, app.js, styles.css y la carpeta assets a GitHub Pages.
+
+LO REAL: nombres y direcciones de seis restaurantes de Madrid; mapa Google Maps y enlaces a fichas reales de Uber Eats para determinados restaurantes.
+LO SIMULADO: menú de muestra, fotos decorativas, importes de los productos, recargos y comparativa de precios. No hay integración API ni pedido automático.
+
+Los enlaces de Uber Eats comprobados son de Kebab House, Random Kebab, Kebab Embajador y Restaurante Nemrut Kebap. En los demás casos se abre la página general de la plataforma, identificada como búsqueda.
+
+FUENTES: Google Maps (búsquedas por dirección), fichas de restaurantes de Uber Eats y fichas comerciales públicas. Precios finales siempre deben consultarse en la plataforma real.
+
+Si actualizáis archivos en GitHub: reemplazad index.html, app.js, styles.css y conservad assets. No hay cambios en la web One Page de David.
