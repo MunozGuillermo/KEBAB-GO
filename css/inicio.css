@@ -1467,3 +1467,46 @@
     width: 100%;
     height: auto;
 }
+
+/* ---------- Contacto (Sobre nosotros) ---------- */
+.contacto {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--bd);
+}
+
+.contacto h3 {
+    margin-bottom: 8px;
+}
+
+.contacto p {
+    margin: 0 0 12px;
+    color: var(--mut);
+}
+
+.contacto-correo {
+    color: var(--ac-texto);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contacto-lista {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.calendario .contacto-lista li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border-top: 0;
+}
+
+.contacto-lista span {
+    font-size: 0.875rem;
+    color: var(--mut);
+}
