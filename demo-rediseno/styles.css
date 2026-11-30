@@ -113,3 +113,26 @@ body.dark .leaflet-popup-content-wrapper,body.dark .leaflet-popup-tip{background
 .photoBox figcaption a{color:#ffcc4b;margin-left:8px;font-size:11px}
 .photoClose{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:18px;font-weight:900}
 @media (max-width:650px){.galGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.galItem strong{font-size:16px}}
+.photosJump{display:inline-block;margin:10px 0 0 10px;background:var(--orange);color:#231309;font-weight:900;font-size:13px;padding:8px 12px;border-radius:10px}
+#foodPhotos{scroll-margin-top:90px}
+/* Carta en tarjetas con foto + descripción */
+.dishGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:18px}
+.dish{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.dishPhoto{display:block;border:0;padding:0;background:var(--soft);cursor:zoom-in;aspect-ratio:4/3;width:100%}
+.dishPhoto[aria-hidden="true"]{cursor:default}
+.dishPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.dishEmoji{display:grid;place-items:center;height:100%;font-size:54px}
+.dishBody{display:flex;flex-direction:column;gap:6px;padding:11px 12px 12px;flex:1}
+.dishBody h4{margin:0;font:800 19px/1.1 'Barlow Condensed',Impact,sans-serif}
+.dishBody p{margin:0;color:var(--muted);font-size:12px;line-height:1.4;flex:1}
+.dishFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;min-height:34px}
+.dishFoot strong{color:var(--orange);font-weight:900;font-size:15px}
+.dishFoot .qty{gap:8px}
+/* Apartado de fotos: solo foto + nombre */
+.galItem figcaption{display:block;padding:8px 10px;font:800 16px/1.15 'Barlow Condensed',Impact,sans-serif;text-align:center}
+.credits{margin-top:16px;font-size:11px;color:var(--muted)}
+.credits summary{cursor:pointer;font-weight:800}
+.credits ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:24px}
+.credits li{break-inside:avoid;margin-bottom:3px}
+.credits a{text-decoration:underline}
+@media (max-width:650px){.dishGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.dishBody{padding:9px}.dishBody h4{font-size:16px}.dishBody p{font-size:11px}.dishFoot{flex-wrap:wrap}.dishFoot .addFood{padding:6px 8px;font-size:11px}.credits ul{columns:1}}
