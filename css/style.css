@@ -135,7 +135,8 @@ button {
     transition: background-color 0.15s;
 }
 
-a.btn {
+a.btn,
+a.btn-nav-pedido {
     text-decoration: none;
 }
 
