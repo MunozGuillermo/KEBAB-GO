@@ -1,0 +1,33 @@
+/* KEBAB&GO · Acceso y reseñas (demo) */
+.loginBtn{border:1px solid rgba(246,241,236,.22);border-radius:11px;background:transparent;color:#fff;padding:9px 13px;font-weight:800;font-size:13px}
+.loginBtn:hover{border-color:var(--orange)}
+.loginBox{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(10,8,7,.7);backdrop-filter:blur(4px)}
+.loginBox[hidden]{display:none}
+.loginCard{position:relative;width:min(100%,380px);display:flex;flex-direction:column;gap:12px;background:var(--surface);color:var(--fg);border:1px solid rgba(255,106,10,.4);border-radius:18px;padding:26px 22px;box-shadow:0 24px 60px -20px rgba(255,106,10,.45)}
+.loginCard h3{margin:0;font:600 28px/1.1 "Oswald","Arial Narrow",Impact,sans-serif}
+.loginCard label,.revTexto{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;letter-spacing:.4px}
+.loginCard input,.revTexto textarea{font:inherit;font-weight:500;font-size:15px;letter-spacing:0;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.loginCard input:focus,.revTexto textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
+.loginCard .photoClose{position:absolute;top:10px;right:10px}
+.loginNota{margin:0;font-size:11px;color:var(--muted)}
+.loginError{margin:0;color:#ff7a5c;font-size:13px;font-weight:700}
+.reviews{border-top:1px solid var(--line);padding:22px 20px;background:var(--bg)}
+.revMedia{display:flex;align-items:center;gap:8px;font-weight:800}
+.revStars{color:var(--gold);letter-spacing:2px}
+.revForm,.revLogin{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0 18px}
+.revLogin{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.revLogin p,.revQuien{margin:0;color:var(--muted);font-size:14px}
+.revForm .btn{align-self:flex-start}
+.revPick{display:flex;gap:4px}
+.revPick button{background:none;border:0;font-size:30px;line-height:1;padding:2px;transition:transform .15s,color .15s}
+.revPick button.on{color:var(--gold);text-shadow:0 0 12px rgba(253,185,19,.5)}
+.revPick button:hover{transform:scale(1.15)}
+.revList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.revList li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.revTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.revTop time{margin-left:auto;font-size:11px;color:var(--muted)}
+.revList p{margin:6px 0 0;font-size:14px;overflow-wrap:anywhere}
+.revBorrar{margin-top:8px;background:none;border:0;padding:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+.revPick button{color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.cartTop,.loginBtn{white-space:nowrap}
+@media (max-width:650px){.reviews{padding:18px 12px}.loginBtn{padding:9px 10px}.loginNombre{display:none}}
