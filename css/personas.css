@@ -1,0 +1,213 @@
+/* ==========================================================
+   KEBAB&GO · Ficha User vs Buyer (slide 3 de la presentación)
+   Cristina usa la app gratis; Mohama, el kebab de barrio, paga.
+   Para quitarla: borra la sección #user-buyer y este archivo.
+   ========================================================== */
+
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.persona {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  border-radius: 24px;
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.persona p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* User: tarjeta clara y cálida */
+.persona-user {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255, 106, 10, 0.1), transparent 60%),
+    #f6ead9;
+  color: #1c1613;
+  border-color: #ead8bf;
+}
+.persona-user p {
+  color: #4a3f36;
+}
+
+/* Buyer: tarjeta negra con acento amarillo */
+.persona-buyer {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(253, 185, 19, 0.12), transparent 60%),
+    #0e0c0b;
+  color: #f6f1ec;
+  border-color: rgba(253, 185, 19, 0.22);
+}
+.persona-buyer p {
+  color: #cfc5bb;
+}
+
+/* Etiqueta grande de fondo */
+.persona::after {
+  position: absolute;
+  right: 22px;
+  top: 6px;
+  font: 700 64px/1 "Oswald", "Arial Narrow", Impact, sans-serif;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.persona-user::after {
+  content: "USER";
+  color: rgba(255, 106, 10, 0.12);
+}
+.persona-buyer::after {
+  content: "BUYER";
+  color: rgba(253, 185, 19, 0.1);
+}
+
+.persona-cabeza {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.persona-foto {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.persona-user .persona-foto {
+  box-shadow: 0 0 0 3px #f6ead9, 0 0 0 5px var(--ac);
+}
+.persona-buyer .persona-foto {
+  box-shadow: 0 0 0 3px #0e0c0b, 0 0 0 5px var(--amarillo);
+}
+
+.persona-rol {
+  display: block;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.persona-user .persona-rol {
+  color: #c44d00;
+}
+.persona-buyer .persona-rol {
+  color: var(--amarillo);
+}
+
+.persona h3 {
+  margin: 4px 0 0;
+  font: 600 30px/1.05 "Oswald", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.persona-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.persona .persona-dolor b {
+  color: inherit;
+}
+.persona-user .persona-dolor b {
+  color: #1c1613;
+}
+.persona-buyer .persona-dolor b {
+  color: #f6f1ec;
+}
+
+/* Quién paga qué: la frase clave, en naranja */
+.persona .persona-paga {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--ac);
+  color: #1a0b02;
+  font-weight: 700;
+  box-shadow: 0 12px 28px -14px rgba(255, 106, 10, 0.8);
+}
+.persona-paga span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a0b02;
+  color: var(--ac);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.persona-pie {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.persona-caras {
+  display: flex;
+}
+.persona-caras img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f6ead9;
+}
+.persona-caras img + img {
+  margin-left: -9px;
+}
+
+@media (hover: hover) {
+  .persona:hover {
+    box-shadow: 0 0 0 1px rgba(255, 106, 10, 0.35), 0 14px 40px -12px rgba(255, 106, 10, 0.45);
+    border-color: rgba(255, 106, 10, 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .persona {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .persona-grid {
+    grid-template-columns: 1fr;
+  }
+  .persona {
+    padding: 22px;
+    border-radius: 20px;
+  }
+  .persona::after {
+    font-size: 46px;
+  }
+  .persona-foto {
+    width: 72px;
+    height: 72px;
+  }
+  .persona h3 {
+    font-size: 25px;
+  }
+}

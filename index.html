@@ -16,6 +16,7 @@
     <!-- EXPERIMENTO de letras y fondos: para quitarlo, borra esta línea y los bloques marcados EXPERIMENTO -->
     <link rel="stylesheet" href="css/experimento.css">
     <link rel="stylesheet" href="css/preguntas.css">
+    <link rel="stylesheet" href="css/personas.css">
 </head>
 
 <body>
@@ -29,11 +30,6 @@
             <img src="assets/logo.png" alt="" width="36" height="36">
             <span>KEBAB <strong>&amp;GO</strong></span>
         </a>
-        <ul class="nav-enlaces">
-            <li><a href="#problema" onclick="irSeccion('problema'); return false;">El problema</a></li>
-            <li><a href="#como-funciona" onclick="irSeccion('como-funciona'); return false;">Cómo funciona</a></li>
-            <li><a href="#mercado" onclick="irSeccion('mercado'); return false;">Mercado</a></li>
-        </ul>
         <div class="nav-acciones">
             <button class="btn-tema" type="button" aria-label="Cambiar modo de color">Modo claro</button>
             <a class="btn-nav-pedido" href="https://pilar0000.github.io/kebab-go-demo/" target="_blank" rel="noopener">Probar la demo</a>
@@ -175,6 +171,53 @@
                     <blockquote>«Tengo hambre y no quiero gastar.»</blockquote>
                     <blockquote>«Desconozco la zona y quiero fiabilidad.»</blockquote>
                     <blockquote>«Encima que gasto demasiado, quedo insatisfecho.»</blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- User vs Buyer: quién lo usa y quién lo paga (slide 3 de la presentación) -->
+        <section class="seccion" id="user-buyer" aria-labelledby="titulo-user-buyer" data-fondo="User · Buyer">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <h2 id="titulo-user-buyer">Quién lo usa y quién lo paga</h2>
+                    <p>Dos personas, un mismo problema: que el kebab bueno y cercano no se encuentra.</p>
+                </div>
+
+                <div class="persona-grid">
+                    <article class="persona persona-user revelar">
+                        <div class="persona-cabeza">
+                            <img class="persona-foto" src="assets/personas/cristina.jpg" alt="Cristina, la persona usuaria" width="88" height="88" loading="lazy">
+                            <div>
+                                <span class="persona-rol">Quien usa · User</span>
+                                <h3>Cristina, 19 años</h3>
+                                <span class="persona-sub">Estudiante en Madrid</span>
+                            </div>
+                        </div>
+                        <p>Después de salir recena fuera. Salta entre Uber Eats y Google Maps para ver qué kebab está cerca, cuánto tarda y cuánto cuesta.</p>
+                        <p class="persona-dolor"><b>Frustración:</b> perder tiempo comparando a mano, app por app, en una zona que no conoce.</p>
+                        <p class="persona-paga"><span aria-hidden="true">✓</span> Usa KEBAB&amp;GO gratis y paga solo su kebab.</p>
+                        <div class="persona-pie">
+                            <span class="persona-caras" aria-hidden="true"><img src="assets/personas/cristina.jpg" alt="" width="32" height="32" loading="lazy"><img src="assets/personas/elisabet.jpg" alt="" width="32" height="32" loading="lazy"><img src="assets/personas/robert.jpg" alt="" width="32" height="32" loading="lazy"><img src="assets/personas/mauricio.jpg" alt="" width="32" height="32" loading="lazy"></span>
+                            <small>Perfil construido con 4 entrevistas reales</small>
+                        </div>
+                    </article>
+
+                    <article class="persona persona-buyer revelar">
+                        <div class="persona-cabeza">
+                            <img class="persona-foto" src="assets/personas/mohama.jpg" alt="Mohama, el dueño del kebab" width="88" height="88" loading="lazy">
+                            <div>
+                                <span class="persona-rol">Quien paga · Buyer</span>
+                                <h3>Mohama, 41 años</h3>
+                                <span class="persona-sub">Dueño de un kebab de barrio</span>
+                            </div>
+                        </div>
+                        <p>Paga comisión a las apps de delivery y aun así su local se pierde entre cientos de restaurantes.</p>
+                        <p class="persona-dolor"><b>Frustración:</b> no llega a quien pasa a 200 metros y vendría a recoger.</p>
+                        <p class="persona-paga"><span aria-hidden="true">€</span> Paga publicidad discreta: salir como «Patrocinado» en el mapa y el comparador, sin pop-ups ni banners invasivos.</p>
+                        <div class="persona-pie">
+                            <small>Mohama Abdul Yabar · persona ficticia</small>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
