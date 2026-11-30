@@ -1,0 +1,317 @@
+/* ==========================================================
+   KEBAB&GO · Página de preguntas frecuentes
+   Pensada para quedarse en pantalla durante el turno de preguntas:
+   fondo con luces que se mueven despacio, un interrogante gigante,
+   kebabs flotando y las preguntas que se iluminan por turnos.
+   Con "reducir movimiento" todo queda quieto.
+   ========================================================== */
+
+.pagina-preguntas {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+    padding-bottom: 48px;
+}
+
+/* ---------- Fondo ---------- */
+.preguntas-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Dos luces de neón, naranja y amarilla */
+.preguntas-fondo::before,
+.preguntas-fondo::after {
+    content: "";
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(20px);
+}
+
+.preguntas-fondo::before {
+    top: -25vmax;
+    left: -15vmax;
+    background: radial-gradient(circle, rgba(255, 106, 10, 0.28), rgba(255, 106, 10, 0) 65%);
+}
+
+.preguntas-fondo::after {
+    right: -20vmax;
+    bottom: -30vmax;
+    background: radial-gradient(circle, rgba(253, 185, 19, 0.2), rgba(253, 185, 19, 0) 65%);
+}
+
+/* Interrogante gigante solo con contorno */
+.interrogante {
+    position: absolute;
+    top: 42%;
+    left: 90%;
+    font-family: var(--fuente-titulos);
+    font-size: min(80vh, 70vw);
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(255, 106, 10, 0.1);
+    translate: -50% -55%;
+    rotate: 12deg;
+    user-select: none;
+}
+
+.flota {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.flota-kebab {
+    right: 2vw;
+    bottom: 8vh;
+    width: clamp(120px, 14vw, 260px);
+    rotate: -14deg;
+    filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.45));
+    opacity: 0.9;
+}
+
+.flota-doner {
+    top: 10vh;
+    right: 30vw;
+    width: clamp(90px, 9vw, 170px);
+    border-radius: 50%;
+    mix-blend-mode: lighten;
+    opacity: 0.35;
+    rotate: 18deg;
+}
+
+/* ---------- Cabecera ---------- */
+.antetitulo {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 6px 12px;
+    border: 1px solid var(--ac);
+    border-radius: 999px;
+    color: var(--ac-texto);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pagina-preguntas h1 {
+    font-size: clamp(3rem, 5.6vw, 5.25rem);
+    line-height: 0.95;
+}
+
+.pagina-preguntas h1 span {
+    display: inline-block;
+}
+
+.pagina-preguntas h1 .preg-b {
+    color: var(--ac);
+    text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25);
+}
+
+.pagina-preguntas .cabecera-seccion > p:not(.antetitulo) {
+    max-width: 36ch;
+    font-size: 1.125rem;
+}
+
+/* ---------- Preguntas como tarjetas numeradas ---------- */
+.pagina-preguntas .faq-lista {
+    display: grid;
+    gap: 10px;
+    border-top: 0;
+    counter-reset: pregunta;
+}
+
+.pagina-preguntas .faq-lista details {
+    position: relative;
+    padding: 0 20px;
+    border: 1px solid var(--bd);
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: var(--brillo), var(--sombra);
+    counter-increment: pregunta;
+    transition: border-color 0.2s, translate 0.2s ease-out, background-color 0.2s;
+}
+
+.pagina-preguntas .faq-lista details:hover {
+    border-color: var(--ac);
+    translate: 4px 0;
+}
+
+.pagina-preguntas .faq-lista details[open] {
+    border-color: var(--ac);
+    background: var(--card-2);
+    box-shadow: inset 4px 0 0 var(--ac), 0 0 32px rgba(255, 106, 10, 0.18);
+}
+
+.pagina-preguntas .faq-lista summary {
+    justify-content: flex-start;
+}
+
+/* Número de la pregunta: 01, 02... */
+.pagina-preguntas .faq-lista summary::before {
+    content: counter(pregunta, decimal-leading-zero);
+    flex: none;
+    min-width: 2ch;
+    color: var(--ac-texto);
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.pagina-preguntas .faq-lista summary::after {
+    margin-left: auto;
+}
+
+.pagina-preguntas .faq-lista details p {
+    margin: 0 0 20px;
+    padding-left: calc(2ch + 16px + 0.5rem);
+}
+
+/* ---------- Cinta de abajo ---------- */
+.cinta-preguntas {
+    margin: 0 -24px;
+    rotate: 1.5deg;
+}
+
+.cinta-preguntas .cinta-pista {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .preguntas-fondo::before {
+        animation: luz-deriva 18s ease-in-out infinite alternate;
+    }
+
+    .preguntas-fondo::after {
+        animation: luz-deriva 22s ease-in-out infinite alternate-reverse;
+    }
+
+    .interrogante {
+        animation: interrogante-flota 14s ease-in-out infinite alternate;
+    }
+
+    .flota-kebab {
+        animation: kebab-flota 7s ease-in-out infinite alternate;
+    }
+
+    .flota-doner {
+        animation: doner-gira 40s linear infinite;
+    }
+
+    /* Al entrar en la página */
+    .pagina-preguntas:not([hidden]) h1 .preg-a {
+        animation: palabra-sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .pagina-preguntas:not([hidden]) h1 .preg-b {
+        animation:
+            palabra-sube 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            neon-parpadea 1.4s 0.7s steps(1, end) both,
+            neon-respira 4s 2.2s ease-in-out infinite;
+    }
+
+    .pagina-preguntas:not([hidden]) .faq-lista details {
+        animation: aparece-derecha-largo 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .pagina-preguntas .faq-lista details:nth-child(1) { animation-delay: 0.25s; }
+    .pagina-preguntas .faq-lista details:nth-child(2) { animation-delay: 0.32s; }
+    .pagina-preguntas .faq-lista details:nth-child(3) { animation-delay: 0.39s; }
+    .pagina-preguntas .faq-lista details:nth-child(4) { animation-delay: 0.46s; }
+    .pagina-preguntas .faq-lista details:nth-child(5) { animation-delay: 0.53s; }
+    .pagina-preguntas .faq-lista details:nth-child(6) { animation-delay: 0.6s; }
+    .pagina-preguntas .faq-lista details:nth-child(7) { animation-delay: 0.67s; }
+    .pagina-preguntas .faq-lista details:nth-child(8) { animation-delay: 0.74s; }
+
+    /* Mientras nadie toca nada, los números se encienden uno tras otro */
+    .pagina-preguntas .faq-lista summary::before {
+        animation: numero-turno 16s linear infinite;
+    }
+
+    .pagina-preguntas .faq-lista details:nth-child(1) summary::before { animation-delay: 2s; }
+    .pagina-preguntas .faq-lista details:nth-child(2) summary::before { animation-delay: 4s; }
+    .pagina-preguntas .faq-lista details:nth-child(3) summary::before { animation-delay: 6s; }
+    .pagina-preguntas .faq-lista details:nth-child(4) summary::before { animation-delay: 8s; }
+    .pagina-preguntas .faq-lista details:nth-child(5) summary::before { animation-delay: 10s; }
+    .pagina-preguntas .faq-lista details:nth-child(6) summary::before { animation-delay: 12s; }
+    .pagina-preguntas .faq-lista details:nth-child(7) summary::before { animation-delay: 14s; }
+    .pagina-preguntas .faq-lista details:nth-child(8) summary::before { animation-delay: 16s; }
+
+    .cinta-preguntas .cinta-pista {
+        animation-duration: 55s;
+    }
+}
+
+@keyframes luz-deriva {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(18vmax, 12vmax) scale(1.15); }
+}
+
+@keyframes interrogante-flota {
+    from { transform: translateY(-2%) rotate(-3deg); }
+    to { transform: translateY(3%) rotate(4deg); }
+}
+
+@keyframes kebab-flota {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(-24px) rotate(6deg); }
+}
+
+@keyframes doner-gira {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes neon-respira {
+    0%, 100% { text-shadow: 0 0 24px rgba(255, 106, 10, 0.45), 0 0 64px rgba(255, 106, 10, 0.25); }
+    50% { text-shadow: 0 0 32px rgba(255, 106, 10, 0.7), 0 0 96px rgba(255, 106, 10, 0.4); }
+}
+
+@keyframes aparece-derecha-largo {
+    from { opacity: 0; transform: translateX(48px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes numero-turno {
+    0%, 12%, 100% { color: var(--ac-texto); text-shadow: none; transform: none; }
+    4%, 8% { color: #fdb913; text-shadow: 0 0 16px rgba(253, 185, 19, 0.8); transform: scale(1.2); }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 960px) {
+    .flota-doner {
+        display: none;
+    }
+
+    .flota-kebab {
+        opacity: 0.35;
+    }
+}
+
+@media (max-width: 620px) {
+    .pagina-preguntas .faq-lista details {
+        padding: 0 14px;
+    }
+
+    .pagina-preguntas .faq-lista details p {
+        padding-left: 0;
+    }
+
+    .cinta-preguntas {
+        margin: 0 -16px;
+    }
+}
+
+/* En modo claro la foto oscura del döner no encaja */
+[data-theme="light"] .flota-doner {
+    display: none;
+}

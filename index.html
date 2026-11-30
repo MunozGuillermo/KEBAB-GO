@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/efectos.css">
     <!-- EXPERIMENTO de letras y fondos: para quitarlo, borra esta línea y los bloques marcados EXPERIMENTO -->
     <link rel="stylesheet" href="css/experimento.css">
+    <link rel="stylesheet" href="css/preguntas.css">
 </head>
 
 <body>
@@ -483,11 +484,19 @@
     </div>
 
     <!-- ==================== PÁGINA: PREGUNTAS FRECUENTES ==================== -->
-    <div id="pagina-preguntas" class="pagina" hidden>
+    <div id="pagina-preguntas" class="pagina pagina-preguntas" hidden>
+        <!-- Fondo con vida: luces de neón, interrogante gigante y kebabs flotando -->
+        <div class="preguntas-fondo" aria-hidden="true">
+            <span class="interrogante">?</span>
+            <img class="flota flota-doner" src="assets/doner-noche.webp" alt="" loading="lazy">
+            <img class="flota flota-kebab" src="assets/kebab.webp" alt="" loading="lazy">
+        </div>
+
         <div class="contenedor faq">
             <div class="cabecera-seccion">
-                <h1 id="titulo-preguntas">Preguntas frecuentes</h1>
-                <p>Lo que más nos preguntan sobre KEBAB&amp;GO y la demo.</p>
+                <p class="antetitulo">Preguntas frecuentes</p>
+                <h1 id="titulo-preguntas"><span class="preg-a">¿Alguna</span> <span class="preg-b">pregunta?</span></h1>
+                <p>Aquí tienes lo que más nos preguntan sobre KEBAB&amp;GO y la demo. Y si no está, pregúntanos.</p>
                 <figure class="foto-pegada foto-menu">
                     <img src="assets/menu-kebab.webp" alt="Kebab en pan de pita con patatas, ensalada y salsas" width="613" height="720" loading="lazy">
                 </figure>
@@ -527,6 +536,10 @@
                         <p>Un equipo de seis estudiantes de la asignatura Proyectos III. Puedes conocerlos en <a href="#sobre-nosotros" onclick="ir('sobre'); return false;">Sobre nosotros</a>.</p>
                     </details>
                 </div>
+        </div>
+
+        <div class="cinta cinta-preguntas" aria-hidden="true">
+            <div class="cinta-pista"><span>Pregúntanos lo que quieras</span><i>✦</i><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>KEBAB&amp;GO</span><i>✦</i><span>Pregúntanos lo que quieras</span><i>✦</i><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>KEBAB&amp;GO</span><i>✦</i><span>Pregúntanos lo que quieras</span><i>✦</i><span>Menos vueltas</span><i>✦</i><span>Más kebab</span><i>✦</i><span>KEBAB&amp;GO</span><i>✦</i></div>
         </div>
     </div>
 
