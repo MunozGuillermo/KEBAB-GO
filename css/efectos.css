@@ -153,6 +153,7 @@
     .menu-lista a:nth-child(2) { animation-delay: 0.05s; }
     .menu-lista a:nth-child(3) { animation-delay: 0.1s; }
     .menu-lista a:nth-child(4) { animation-delay: 0.15s; }
+    .menu-lista a:nth-child(5) { animation-delay: 0.2s; }
 
     /* ---------- Preguntas: la respuesta se despliega ---------- */
     .faq-lista details[open] p {

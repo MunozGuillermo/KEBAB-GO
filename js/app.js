@@ -68,7 +68,7 @@ function elegir(i) {
 }
 
 // Dirección (#) de las páginas que se pueden enlazar o recargar
-const HASH_VISTA = { sobre: '#sobre-nosotros', preguntas: '#preguntas' };
+const HASH_VISTA = { sobre: '#sobre-nosotros', preguntas: '#preguntas', presentacion: '#presentacion' };
 
 function vistaDesdeHash() {
     const hash = window.location.hash;
@@ -377,6 +377,7 @@ function render() {
     document.getElementById('comparador').hidden = !enComparador;
     document.getElementById('pagina-sobre').hidden = (v !== 'sobre');
     document.getElementById('pagina-preguntas').hidden = (v !== 'preguntas');
+    document.getElementById('pagina-presentacion').hidden = (v !== 'presentacion');
 
     // Marcar la página actual en el menú lateral
     document.querySelectorAll('.menu-lista a').forEach(function (enlace) {
