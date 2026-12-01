@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/experimento.css">
     <link rel="stylesheet" href="css/preguntas.css">
     <link rel="stylesheet" href="css/personas.css">
+    <link rel="stylesheet" href="css/presentacion.css">
 </head>
 
 <body>
@@ -501,15 +502,15 @@
                     <ol>
                         <li>
                             <time>20 oct</time>
-                            <div><b>Descubrir</b><p>Problema, usuario y alcance.</p></div>
+                            <div><b>Sprint 1 · Descubrir</b><p>Problema, usuario y análisis de mercado.</p></div>
                         </li>
                         <li>
                             <time>10 nov</time>
-                            <div><b>Construir</b><p>Mapa, interfaz, prototipo y restaurantes.</p></div>
+                            <div><b>Sprint 2 · Construir</b><p>Web app, prototipo y MVP.</p></div>
                         </li>
                         <li>
                             <time>1 dic</time>
-                            <div><b>Validar</b><p>Comparación de precios, pruebas, ajustes y entrega.</p></div>
+                            <div><b>Sprint 3 · Validar</b><p>UX, clientes, mejoras y entrega final.</p></div>
                         </li>
                     </ol>
                     <div class="contacto">
@@ -583,6 +584,64 @@
         </div>
     </div>
 
+    <!-- ==================== PÁGINA: PRESENTACIÓN III ==================== -->
+    <div id="pagina-presentacion" class="pagina pagina-presentacion" hidden>
+        <div class="presentacion-fondo" aria-hidden="true"></div>
+        <div class="contenedor presentacion">
+            <div class="cabecera-seccion">
+                <p class="antetitulo">Proyectos III · Sprint 3</p>
+                <h1 id="titulo-presentacion"><span class="pres-a">Presentación</span> <span class="pres-num">III</span></h1>
+                <p>La presentación del Sprint 3: el problema, quién usa y quién paga, la demo, las entrevistas con clientes reales y lo que viene después.</p>
+                <div class="pres-acciones">
+                    <a class="btn btn-primario" href="assets/presentacion/kebab-go-sprint-3.pdf" target="_blank" rel="noopener">Abrir el PDF ↗</a>
+                    <a class="btn btn-secundario" href="assets/presentacion/kebab-go-sprint-3.pdf" download>Descargar PDF</a>
+                </div>
+            </div>
+
+            <figure class="pres-visor" aria-roledescription="carrusel" aria-label="Diapositivas de la presentación">
+                <div class="pres-pantalla">
+                    <span class="pres-borde" aria-hidden="true"></span>
+                    <img id="pres-imagen" src="assets/presentacion/slide-01.webp" alt="Diapositiva 1: Portada · KEBAB&amp;GO, menos vueltas, más kebabs" width="1600" height="900">
+                    <button type="button" class="pres-flecha pres-ant" data-paso="-1" aria-label="Diapositiva anterior">‹</button>
+                    <button type="button" class="pres-flecha pres-sig" data-paso="1" aria-label="Diapositiva siguiente">›</button>
+                </div>
+                <div class="pres-progreso" aria-hidden="true"><i id="pres-barra"></i></div>
+                <figcaption class="pres-pie">
+                    <span class="pres-contador"><b id="pres-actual">01</b> / 21</span>
+                    <button type="button" class="pres-play" id="pres-play" aria-pressed="false"><span class="pres-play-icono" aria-hidden="true"></span><span class="pres-play-texto">Reproducir</span></button>
+                    <span id="pres-titulo">Portada · KEBAB&amp;GO, menos vueltas, más kebabs</span>
+                </figcaption>
+            </figure>
+
+            <ol class="pres-miniaturas" aria-label="Todas las diapositivas">
+                    <li style="--i:1"><button type="button" class="pres-mini" data-slide="1" aria-label="Diapositiva 1: Portada · KEBAB&amp;GO, menos vueltas, más kebabs"><img src="assets/presentacion/mini-01.webp" alt="" loading="lazy" width="320" height="180"><span>01</span></button></li>
+                    <li style="--i:2"><button type="button" class="pres-mini" data-slide="2" aria-label="Diapositiva 2: Pedidos de comida a domicilio en España"><img src="assets/presentacion/mini-02.webp" alt="" loading="lazy" width="320" height="180"><span>02</span></button></li>
+                    <li style="--i:3"><button type="button" class="pres-mini" data-slide="3" aria-label="Diapositiva 3: El tiempo vuela"><img src="assets/presentacion/mini-03.webp" alt="" loading="lazy" width="320" height="180"><span>03</span></button></li>
+                    <li style="--i:4"><button type="button" class="pres-mini" data-slide="4" aria-label="Diapositiva 4: Quién usa KEBAB&amp;GO y quién lo paga"><img src="assets/presentacion/mini-04.webp" alt="" loading="lazy" width="320" height="180"><span>04</span></button></li>
+                    <li style="--i:5"><button type="button" class="pres-mini" data-slide="5" aria-label="Diapositiva 5: Tres momentos. Una decisión."><img src="assets/presentacion/mini-05.webp" alt="" loading="lazy" width="320" height="180"><span>05</span></button></li>
+                    <li style="--i:6"><button type="button" class="pres-mini" data-slide="6" aria-label="Diapositiva 6: Compara kebabs en una sola vista"><img src="assets/presentacion/mini-06.webp" alt="" loading="lazy" width="320" height="180"><span>06</span></button></li>
+                    <li style="--i:7"><button type="button" class="pres-mini" data-slide="7" aria-label="Diapositiva 7: Del mapa al mejor precio"><img src="assets/presentacion/mini-07.webp" alt="" loading="lazy" width="320" height="180"><span>07</span></button></li>
+                    <li style="--i:8"><button type="button" class="pres-mini" data-slide="8" aria-label="Diapositiva 8: La prueba · 4 entrevistas con clientes reales"><img src="assets/presentacion/mini-08.webp" alt="" loading="lazy" width="320" height="180"><span>08</span></button></li>
+                    <li style="--i:9"><button type="button" class="pres-mini" data-slide="9" aria-label="Diapositiva 9: Siguiente movimiento · próximos pasos"><img src="assets/presentacion/mini-09.webp" alt="" loading="lazy" width="320" height="180"><span>09</span></button></li>
+                    <li style="--i:10"><button type="button" class="pres-mini" data-slide="10" aria-label="Diapositiva 10: Anexo · Objetivos del Sprint III"><img src="assets/presentacion/mini-10.webp" alt="" loading="lazy" width="320" height="180"><span>10</span></button></li>
+                    <li style="--i:11"><button type="button" class="pres-mini" data-slide="11" aria-label="Diapositiva 11: Bloqueos e impedimentos"><img src="assets/presentacion/mini-11.webp" alt="" loading="lazy" width="320" height="180"><span>11</span></button></li>
+                    <li style="--i:12"><button type="button" class="pres-mini" data-slide="12" aria-label="Diapositiva 12: Retrospectiva individual"><img src="assets/presentacion/mini-12.webp" alt="" loading="lazy" width="320" height="180"><span>12</span></button></li>
+                    <li style="--i:13"><button type="button" class="pres-mini" data-slide="13" aria-label="Diapositiva 13: Retrospectiva de equipo"><img src="assets/presentacion/mini-13.webp" alt="" loading="lazy" width="320" height="180"><span>13</span></button></li>
+                    <li style="--i:14"><button type="button" class="pres-mini" data-slide="14" aria-label="Diapositiva 14: Anexo · Objetivo del Sprint 4"><img src="assets/presentacion/mini-14.webp" alt="" loading="lazy" width="320" height="180"><span>14</span></button></li>
+                    <li style="--i:15"><button type="button" class="pres-mini" data-slide="15" aria-label="Diapositiva 15: El problema · User vs Buyer"><img src="assets/presentacion/mini-15.webp" alt="" loading="lazy" width="320" height="180"><span>15</span></button></li>
+                    <li style="--i:16"><button type="button" class="pres-mini" data-slide="16" aria-label="Diapositiva 16: Cliente 1 · Pide a domicilio y sale de fiesta"><img src="assets/presentacion/mini-16.webp" alt="" loading="lazy" width="320" height="180"><span>16</span></button></li>
+                    <li style="--i:17"><button type="button" class="pres-mini" data-slide="17" aria-label="Diapositiva 17: Cliente 2 · Se mueve a pie y en transporte"><img src="assets/presentacion/mini-17.webp" alt="" loading="lazy" width="320" height="180"><span>17</span></button></li>
+                    <li style="--i:18"><button type="button" class="pres-mini" data-slide="18" aria-label="Diapositiva 18: Cliente 3 · Compara antes de decidir"><img src="assets/presentacion/mini-18.webp" alt="" loading="lazy" width="320" height="180"><span>18</span></button></li>
+                    <li style="--i:19"><button type="button" class="pres-mini" data-slide="19" aria-label="Diapositiva 19: Cliente 4 · Fiestero, tech y exigente con el diseño"><img src="assets/presentacion/mini-19.webp" alt="" loading="lazy" width="320" height="180"><span>19</span></button></li>
+                    <li style="--i:20"><button type="button" class="pres-mini" data-slide="20" aria-label="Diapositiva 20: Herramientas"><img src="assets/presentacion/mini-20.webp" alt="" loading="lazy" width="320" height="180"><span>20</span></button></li>
+                    <li style="--i:21"><button type="button" class="pres-mini" data-slide="21" aria-label="Diapositiva 21: Fuentes"><img src="assets/presentacion/mini-21.webp" alt="" loading="lazy" width="320" height="180"><span>21</span></button></li>
+            </ol>
+        </div>
+        <div class="cinta cinta-presentacion" aria-hidden="true">
+            <div class="cinta-pista"><span>Sprint 3</span><i>✦</i><span>User vs Buyer</span><i>✦</i><span>4 entrevistas reales</span><i>✦</i><span>Menos vueltas, más kebab</span><i>✦</i><span>Sprint 3</span><i>✦</i><span>User vs Buyer</span><i>✦</i><span>4 entrevistas reales</span><i>✦</i><span>Menos vueltas, más kebab</span><i>✦</i><span>Sprint 3</span><i>✦</i><span>User vs Buyer</span><i>✦</i><span>4 entrevistas reales</span><i>✦</i><span>Menos vueltas, más kebab</span><i>✦</i></div>
+        </div>
+    </div>
+
     <!-- ==================== MENÚ LATERAL ==================== -->
     <dialog class="panel-lateral" id="menu-lateral" aria-label="Menú">
         <div class="panel-cabecera">
@@ -594,6 +653,7 @@
             <a href="https://pilar0000.github.io/kebab-go-demo/" target="_blank" rel="noopener">Probar la demo ↗</a>
             <a href="#sobre-nosotros" data-vista="sobre" onclick="ir('sobre'); return false;">Sobre nosotros</a>
             <a href="#preguntas" data-vista="preguntas" onclick="ir('preguntas'); return false;">Preguntas frecuentes</a>
+            <a href="#presentacion" data-vista="presentacion" onclick="ir('presentacion'); return false;">Presentación III</a>
         </nav>
         <p class="menu-pie">KEBAB&amp;GO · Menos vueltas, más kebab</p>
     </dialog>
@@ -602,6 +662,7 @@
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
     <script src="js/efectos.js"></script>
+    <script src="js/presentacion.js"></script>
 
 </body>
 
